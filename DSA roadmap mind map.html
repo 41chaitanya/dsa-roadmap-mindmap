@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSA roadmap mind map</title>
+<meta name="claude:search" content="An expandable mind map of a complete data structures and algorithms roadmap in Python, from foundations to interview mode, in sixteen phases. Click branches to open topics, patterns and algorithms; clicking a final item opens a sidebar with exact subtopics to learn and an easy, medium and hard practice ladder of LeetCode, Codeforces and HackerRank problems. Dark black page with orange branches and white text, like a collapsible study syllabus tree.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: focused, energetic study companion — a learner's war map.
+   IDEA: a revision mind map on a blackboard, branches in orange marker, with a study card for each leaf.
+   PICTURE: the map itself, root at left, sixteen phase branches fanning right; a sidebar study card slides in.
+   COLOUR and TYPE: pure black ground, white ink, orange #ff7a1a accent; Space Grotesk headings + Inter body.
+   LAYOUT: slim header with progress, sticky toolbar, pannable map stage, right sidebar on leaf click. */
+:root{color-scheme:dark;--bg:#0a0a0a;--panel:#141414;--panel2:#1c1c1c;--ink:#f6f6f6;--mute:#a3a3a3;--or:#ff7a1a;--or2:#ffb27a;--line:#ff7a1a66;--g:#e8e8e8;--b:#7a7a7a;--e:#4ade80;--md:#fbbf24;--h:#f87171}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:22px max(4vw,16px) 14px;border-bottom:1px solid #222;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(28px,4vw,40px);line-height:1.05}
+.top h1 span{color:var(--or)}
+.top p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.prog{width:min(320px,100%)}
+.prog .lbl{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.prog .lbl b{color:var(--ink);font-weight:600}
+.bar{height:8px;background:#222;border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:var(--or);transition:width .4s}
+</style>
+<header class="top">
+  <div>
+    <h1>DSA <span>roadmap</span> mind map</h1>
+    <p>Python · MAANG level · Phase 0 to Phase 15 · beginner path · each card uses only topics already covered</p>
+  </div>
+  <div class="prog">
+    <div class="lbl"><span>Learned</span><b id="pc">0 / 0</b></div>
+    <div class="bar"><i id="pb"></i></div>
+  </div>
+</header>
+
+<style>
+.tools{position:sticky;top:0;z-index:5;background:#0a0a0aee;backdrop-filter:blur(6px);padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid #222}
+.tools input{flex:1 1 220px;height:44px;border-radius:10px;border:1px solid #333;background:var(--panel);color:var(--ink);padding:0 14px;font-size:16px}
+.tools input::placeholder{color:#777}
+.btn{height:44px;padding:0 14px;border-radius:10px;border:1px solid #333;background:var(--panel);font-size:14px;font-weight:500}
+.btn:hover{border-color:var(--or)}
+.chip{height:44px;padding:0 12px;border-radius:22px;border:1px solid #333;background:transparent;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.dot.m{background:var(--or)}.dot.g{background:var(--g)}.dot.b{background:transparent;border:2px solid var(--b)}
+</style>
+<div class="tools">
+  <input id="q" type="search" placeholder="Search a topic, pattern or algorithm (e.g. Dijkstra, sliding window)" aria-label="Search">
+  <button class="btn" id="ex">Expand all</button>
+  <button class="btn" id="co">Collapse all</button>
+  <button class="btn" id="ph">Phases only</button>
+  <button class="chip" data-t="m" aria-pressed="true"><span class="dot m"></span>Must know</button>
+  <button class="chip" data-t="g" aria-pressed="true"><span class="dot g"></span>Good to know</button>
+  <button class="chip" data-t="b" aria-pressed="true"><span class="dot b"></span>Advanced / bonus</button>
+</div>
+
+<style>
+.stage{overflow:auto;height:calc(100vh - 190px);min-height:460px;padding:28px max(4vw,16px) 120px;cursor:grab;
+  background-image:radial-gradient(#1f1f1f 1px,transparent 1px);background-size:22px 22px}
+.stage.drag{cursor:grabbing;user-select:none}
+.map{display:inline-flex;min-width:max-content}
+.n{display:flex;align-items:center}
+.kids{display:flex;flex-direction:column;position:relative;padding-left:22px}
+.kids::before{content:"";position:absolute;left:0;top:50%;width:22px;border-top:2px solid var(--line)}
+.kids>.n{position:relative;padding:4px 0 4px 22px}
+.kids>.n::before{content:"";position:absolute;left:0;top:50%;width:22px;border-top:2px solid var(--line)}
+.kids>.n::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid var(--line)}
+.kids>.n:first-child::after{top:50%}
+.kids>.n:last-child::after{bottom:50%}
+.kids>.n:only-child::after{display:none}
+.n.closed>.kids{display:none}
+.b{border:1px solid #333;background:var(--panel);border-radius:12px;padding:8px 12px;text-align:left;display:flex;align-items:center;gap:8px;max-width:300px;min-height:40px;transition:border-color .15s,background .15s}
+.b:hover{border-color:var(--or)}
+.c{font-size:12px;color:var(--mute);background:#000;border:1px solid #333;border-radius:20px;padding:1px 8px;white-space:nowrap}
+.root>.b{background:var(--or);color:#000;border:0;font:700 20px/1.1 "Space Grotesk";padding:16px 20px;border-radius:16px}
+.root>.b .c{background:#000;color:var(--or);border-color:#000}
+.phase>.b{background:#000;border:2px solid var(--or);font-family:"Space Grotesk";font-weight:700;font-size:16px;max-width:320px}
+.phase>.b small{display:block;font:500 12px Inter;color:var(--mute)}
+.sec>.b{background:var(--panel2);font-weight:600;font-size:14px;color:var(--or2)}
+.leaf>.b{font-size:14px;padding:6px 10px 6px 8px}
+.leaf .pn{font-size:11px;color:var(--mute);border:1px solid #333;border-radius:6px;padding:0 5px;white-space:nowrap}
+.leaf.done>.b{border-color:#3a3a3a;background:#101010}
+.leaf.done>.b .t{color:var(--mute);text-decoration:line-through}
+.leaf .ck{width:16px;height:16px;border-radius:4px;border:1.5px solid #555;flex:none;display:grid;place-items:center;font-size:11px;color:#000}
+.leaf.done .ck{background:var(--or);border-color:var(--or)}
+.leaf.sel>.b{border-color:var(--or);box-shadow:0 0 0 3px #ff7a1a33}
+mark{background:var(--or);color:#000;border-radius:3px;padding:0 2px}
+.empty{color:var(--mute);padding:40px 0}
+</style>
+<main class="stage" id="st"><div class="map" id="map"></div></main>
+
+<style>
+.side{position:fixed;top:0;right:0;bottom:0;width:min(470px,100vw);background:#0f0f0f;border-left:2px solid var(--or);transform:translateX(105%);transition:transform .25s ease;z-index:20;overflow-y:auto;padding:22px 22px 40px;box-shadow:-30px 0 60px #000b}
+.side.on{transform:none}
+@media(min-width:900px){body.so .stage{margin-right:470px}}
+.side .path{font-size:13px;color:var(--mute);padding-right:44px}
+.side h2{font-size:26px;line-height:1.1;margin:8px 0 10px;padding-right:30px}
+.side .pri{font-size:13px;display:inline-flex;gap:6px;align-items:center;color:var(--mute)}
+.side .note{margin:12px 0 0;font-size:15px;color:#ddd}
+.side h4{font-size:13px;color:var(--or);margin:22px 0 10px;font-weight:700;letter-spacing:.02em}
+.learn{list-style:none;margin:0;padding:0;counter-reset:l}
+.learn li{counter-increment:l;position:relative;padding:8px 0 8px 36px;border-bottom:1px solid #1f1f1f;font-size:15px}
+.learn li::before{content:counter(l);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:#1d1d1d;color:var(--or);font:700 12px/24px Inter;text-align:center}
+.lvl{margin:0 0 14px}
+.lvl h5{margin:0 0 6px;font:600 13px Inter;display:flex;align-items:center;gap:8px}
+.lvl h5 i{width:8px;height:8px;border-radius:50%}
+.E i{background:var(--e)}.M i{background:var(--md)}.H i{background:var(--h)}
+.pr{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid #222;border-radius:10px;margin-bottom:6px;text-decoration:none;background:var(--panel);font-size:14px}
+.pr:hover{border-color:var(--or)}
+.pf{font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;flex:none;min-width:30px;text-align:center}
+.pf.lc{background:#ff7a1a;color:#000}.pf.cf{background:#fff;color:#000}.pf.hr{background:#262626;color:#fff;border:1px solid #444}
+.pr .id{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr .nm{flex:1}
+.pr .ar{color:var(--mute)}
+.more{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:10px 12px;border:1px dashed #444;border-radius:10px;font-size:14px;text-decoration:none}
+.more:hover{border-color:var(--or)}
+.how{font-size:14px;color:var(--mute);margin:0}
+.side .def{margin:0;font-size:16px;line-height:1.6;color:#eee}
+.learn li{display:flex;gap:10px;align-items:flex-start}.learn li span{flex:1}
+.learn .yt{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;text-decoration:none;background:#1d1d1d;color:var(--or);font-size:12px}
+.learn .yt:hover{background:var(--or);color:#000}
+.refs{display:grid;gap:6px}
+.ref{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #262626;border-radius:10px;text-decoration:none;font-size:14px;background:var(--panel)}
+.ref:hover{border-color:var(--or)}
+.rk{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;background:#fff;color:#000;flex:none}.rk.yt{background:#e62117;color:#fff}
+.tip{margin-top:16px;padding:10px 12px;border-left:3px solid var(--or);background:#141414;border-radius:6px}
+.side .go{margin-top:22px;width:100%;background:var(--or);color:#000;border:0;font-weight:700;height:48px}
+.side .go.un{background:#1d1d1d;color:var(--ink);border:1px solid #333}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:10px;border:1px solid #333;background:#141414;font-size:22px;color:var(--ink)}
+.foot{padding:14px max(4vw,16px);color:#777;font-size:13px;border-top:1px solid #222}
+</style>
+<aside class="side" id="side" aria-label="Study card" aria-hidden="true"><button class="x" id="sx" aria-label="Close">×</button><div id="sc"></div></aside>
+<footer class="foot">Click a branch to open or close it. Drag the background to pan. Click a final item for its study card. Each card shows only problems you can solve with topics already covered. Ticks are saved in this browser only. Problem links open on LeetCode, Codeforces and HackerRank; only free (non-Premium) LeetCode problems are listed.</footer>
+
+<script>
+{
+/* ---------- roadmap tree: m = must, g = good, b = bonus ---------- */
+const P=[
+{t:"Phase 0 · Foundations & math",w:"Week 1–2",d:"Complexity, recursion, the Python toolkit for DSA and the number theory every later phase leans on.",s:{
+Topics:["m|Big-O, Ω, Θ","m|Amortized analysis","m|Recursion basics","g|Master Theorem"],
+"Python toolkit":["m|list, dict, set, tuple costs","m|collections: deque, defaultdict, Counter","m|heapq","m|bisect","m|functools.lru_cache","g|sys.setrecursionlimit and fast input"],
+Algorithms:["m|Euclid's GCD and LCM","m|Sieve of Eratosthenes","m|Fast (binary) exponentiation","m|Modular arithmetic","g|Extended Euclid and modular inverse","g|nCr with factorials + inverse, Pascal's triangle","g|Prime factorization (SPF sieve)","b|Segmented sieve, Euler's totient, CRT","b|Miller-Rabin and Pollard's Rho"]}},
+{t:"Phase 1 · Arrays, strings & hashing",w:"Week 3–5",d:"The most common interview territory. Master hashing, prefix sums, two pointers and sliding window here.",s:{
+Topics:["m|Arrays and 2D matrices","m|Strings","m|HashMap and HashSet"],
+Patterns:["m|Hashing / frequency counting","m|Prefix sum and difference array","m|Two pointers","m|Sliding window","m|Intervals","m|Matrix traversal","g|Cyclic sort","g|Index-as-hash marking"],
+Algorithms:["m|Kadane's algorithm","m|Dutch National Flag","m|Boyer-Moore majority vote","m|Prefix sum + HashMap","g|Next permutation","g|Floyd's cycle on arrays","g|Reservoir sampling","g|Fisher-Yates shuffle","b|Extended Moore voting (n/k)"],
+"Must-do problems":["m|Two Sum","m|Group Anagrams","m|Top K Frequent Elements","m|Product of Array Except Self","m|Longest Consecutive Sequence","m|3Sum","m|Container With Most Water","m|Trapping Rain Water","m|Longest Substring Without Repeating Characters","m|Minimum Window Substring","m|Merge Intervals","m|Spiral Matrix"]}},
+{t:"Phase 2 · Sorting & searching",w:"Week 6–7",d:"Sorting algorithms, every flavour of binary search, and selection.",s:{
+Topics:["m|Comparison vs non-comparison sorts","m|Stability and in-place sorting"],
+"Sorting algorithms":["g|Bubble, selection, insertion sort","m|Merge sort","m|Quick sort","m|Heap sort","g|Counting, radix and bucket sort","b|Timsort","b|Shell sort and introsort"],
+"Searching algorithms":["m|Binary search, lower/upper bound","g|Ternary search","b|Exponential, interpolation and jump search","m|Quickselect","b|Median of medians"],
+Patterns:["m|Classic binary search","m|Binary search on rotated arrays","m|Binary search on the answer","m|Binary search on a 2D matrix","m|Merge-sort counting"]}},
+{t:"Phase 3 · Linked list",w:"Week 8",d:"Pointer manipulation. Build singly, doubly and circular lists yourself with a Node class.",s:{
+Topics:["m|Singly linked list","m|Doubly linked list","g|Circular linked list"],
+Patterns:["m|Fast & slow pointers","m|In-place reversal","m|Dummy node technique","m|Merge pattern"],
+Algorithms:["m|Floyd's cycle detection","m|Reverse a list (iterative + recursive)","m|Reverse in k-groups","m|Merge sort on a linked list","g|Brent's cycle detection","g|Intersection of two lists"],
+"Must-do problems":["m|Reverse Linked List","m|Merge Two Sorted Lists","m|Linked List Cycle II","m|Remove Nth Node From End of List","m|Reorder List","m|Add Two Numbers","m|Copy List with Random Pointer","m|LRU Cache","m|Merge k Sorted Lists"]}},
+{t:"Phase 4 · Stack & queue",w:"Week 9–10",d:"LIFO/FIFO plus the monotonic stack and deque, which are asked very often.",s:{
+Topics:["m|Stack","m|Queue and circular queue","m|Deque","g|Stack via queues, queue via stacks"],
+Patterns:["m|Basic stack matching","m|Monotonic stack","m|Monotonic deque","m|Expression parsing"],
+Algorithms:["m|Balanced parentheses","m|Infix → postfix / prefix + evaluation","m|Shunting Yard","m|Largest rectangle in histogram","m|Sliding window maximum","g|Stock span","g|Celebrity problem","g|O(1) min stack"],
+"Must-do problems":["m|Valid Parentheses","m|Min Stack","m|Evaluate Reverse Polish Notation","m|Daily Temperatures","m|Next Greater Element II","m|Maximal Rectangle","m|Asteroid Collision","m|Basic Calculator II","m|Decode String","m|Sum of Subarray Minimums"]}},
+{t:"Phase 5 · Recursion, backtracking & D&C",w:"Week 11–13",d:"Choose → explore → un-choose. This template feeds trees, graphs and DP.",s:{
+Topics:["m|Recursion tree and choice diagram","m|State space tree","m|Pruning"],
+Patterns:["m|Subsets (include / exclude)","m|Permutations","m|Combinations / combination sum","m|Constraint satisfaction","m|Partitioning","m|Grid path search"],
+"Backtracking algorithms":["m|N-Queens","m|Sudoku solver","m|Rat in a maze","m|Word search","m|Generate parentheses","m|Palindrome partitioning","g|Knight's tour (Warnsdorff)","g|M-coloring","g|Hamiltonian path / cycle","g|Tower of Hanoi","b|Branch and bound","b|Meet in the middle"],
+"Divide & conquer":["m|Merge sort and quick sort (revisit)","g|Closest pair of points","g|Karatsuba multiplication","b|Strassen matrix multiplication","b|FFT polynomial multiplication"]}},
+{t:"Phase 6 · Trees & BST",w:"Week 14–16",d:"Think in terms of what each subtree returns to its parent.",s:{
+Topics:["m|Binary tree","m|Binary search tree","g|N-ary tree","g|Complete / full / perfect trees"],
+Patterns:["m|DFS: pre / in / post order","m|BFS level order","m|Bottom-up recursion","m|Root-to-leaf paths","m|Tree construction","m|Views and vertical traversal","m|BST property: inorder is sorted"],
+Algorithms:["m|Iterative traversals with a stack","m|Lowest common ancestor","m|Diameter of a tree","m|Maximum path sum","m|Build tree from inorder + pre/post","m|Serialize & deserialize","m|Validate, insert, delete in BST","g|Morris traversal","g|Flatten tree to linked list","g|BST iterator","b|Binary lifting","b|Euler tour flattening","b|AVL, Red-Black, B / B+ trees (concepts)","b|Treap and splay tree"]}},
+{t:"Phase 7 · Heap / priority queue",w:"Week 17",d:"Whenever you need the best item repeatedly, reach for a heap.",s:{
+Topics:["m|Min-heap and max-heap","m|Heap as an array, heapify"],
+Patterns:["m|Top K elements","m|K-way merge","m|Two heaps","m|Heap + greedy scheduling"],
+Algorithms:["m|Build heap in O(n)","m|Heap sort","m|Median from data stream","m|Merge K sorted lists","g|Lazy deletion","b|Indexed PQ, Fibonacci and binomial heaps"],
+"Must-do problems":["m|Kth Largest Element in an Array","m|K Closest Points to Origin","m|Task Scheduler","m|Reorganize String","m|Smallest Range Covering Elements from K Lists","m|IPO","m|Maximum Number of Events That Can Be Attended"]}},
+{t:"Phase 8 · Greedy",w:"Week 18",d:"Make the locally best choice, and learn to prove it with the exchange argument.",s:{
+Topics:["m|Greedy choice property","m|Exchange argument proof"],
+Algorithms:["m|Activity selection / N meetings","m|Fractional knapsack","m|Jump Game I/II","m|Gas station","m|Job sequencing with deadlines","m|Minimum platforms","m|Non-overlapping intervals","g|Huffman coding","g|Candy (two-pass greedy)","g|Coin change: when greedy fails"]}},
+{t:"Phase 9 · Graphs",w:"Week 19–23",d:"Heavy MAANG focus. Traversals, topo sort, shortest paths, MST, DSU and connectivity.",s:{
+Topics:["m|Directed / undirected, weighted / unweighted","m|Adjacency list, matrix, edge list","m|DAGs and connected components","m|Grid as a graph, implicit graphs"],
+Traversal:["m|BFS","m|DFS (recursive + iterative)","m|Bidirectional BFS","g|Iterative deepening DFS"],
+"Cycle & topo sort":["m|Undirected cycle: DFS parent / DSU","m|Directed cycle: 3-colour DFS","m|Kahn's algorithm (BFS topo sort)","m|DFS topological sort"],
+"Shortest path":["m|BFS on unweighted graphs","m|0-1 BFS","m|Dijkstra's algorithm","m|Bellman-Ford","m|Floyd-Warshall","g|Shortest path in a DAG","g|A* search","b|SPFA","b|Johnson's algorithm","b|Dial's algorithm"],
+"MST & DSU":["m|Kruskal's algorithm","m|Prim's algorithm","b|Borůvka's algorithm","m|Union by rank + path compression"],
+Connectivity:["g|Bipartite check","g|Kosaraju's SCC","g|Tarjan's SCC, bridges, articulation points","g|Hierholzer's Eulerian path"],
+Patterns:["m|Grid BFS / DFS","m|Multi-source BFS","m|Cycle detection","m|Topological ordering","m|Shortest path","m|Union-Find connectivity"],
+"Flow & matching":["b|Ford-Fulkerson / Edmonds-Karp","b|Dinic's algorithm","b|Hopcroft-Karp","b|Hungarian algorithm"],
+"Must-do problems":["m|Number of Islands","m|Clone Graph","m|Rotting Oranges","m|Pacific Atlantic Water Flow","m|Course Schedule","m|Course Schedule II","m|Word Ladder","m|Network Delay Time","m|Cheapest Flights Within K Stops","m|Min Cost to Connect All Points","m|Accounts Merge","m|Find Eventual Safe States","m|Critical Connections in a Network","m|Swim in Rising Water"]}},
+{t:"Phase 10 · Dynamic programming",w:"Week 24–30",d:"The biggest phase. For every problem: recursion → memoization → tabulation → space optimization.",s:{
+Topics:["m|Overlapping subproblems","m|Optimal substructure","m|Memoization vs tabulation","m|Space optimization"],
+Patterns:["m|1D DP","m|2D grid DP","m|0/1 knapsack","m|Unbounded knapsack","m|DP on strings","m|LIS family","m|Stock problems (state machine)","m|Partition / interval DP (MCM)","m|DP on trees","g|DP on squares / rectangles","g|Game theory DP","b|Bitmask DP","b|Digit DP","b|DP on DAGs","b|Probability / expected value DP"],
+Algorithms:["m|Longest common subsequence","m|Edit distance (Levenshtein)","m|LIS in O(n log n)","m|0/1 knapsack algorithm","m|Matrix chain multiplication","g|Longest palindromic subsequence","b|Travelling salesman (bitmask)"],
+Optimizations:["b|Convex hull trick","b|Divide & conquer DP","b|Knuth's optimization","b|SOS DP","b|Rerooting DP"]}},
+{t:"Phase 11 · Tries & string algorithms",w:"Week 31–32",d:"Prefix structures and linear-time pattern matching.",s:{
+Trie:["m|Implement Trie","m|Word Search II (Trie)","m|Add and Search Words","g|Bitwise trie: maximum XOR","g|Distinct substrings via trie"],
+Algorithms:["m|Naive pattern matching","m|KMP (LPS array)","m|Rabin-Karp rolling hash","g|Z-algorithm","g|Manacher's algorithm","b|Aho-Corasick","b|Suffix array + LCP","b|Suffix tree / automaton","b|Boyer-Moore string search"]}},
+{t:"Phase 12 · Bit manipulation",w:"Week 33",d:"Small tricks that turn O(n) space into O(1).",s:{
+Algorithms:["m|Check / set / clear / toggle i-th bit","m|XOR tricks","m|Brian Kernighan's set-bit count","m|Power of two: n & (n-1)","m|Subsets via bitmask","g|Counting Bits, Reverse Bits, Gray Code","g|Divide two integers without /","b|Bitsets"]}},
+{t:"Phase 13 · Advanced data structures",w:"Week 34–36",d:"Range queries and design-style structures.",s:{
+"Range queries":["g|Segment tree","g|Lazy propagation","g|Fenwick tree (BIT)","b|Sparse table","b|Sqrt decomposition","b|Mo's algorithm","b|Persistent segment tree","b|Heavy-light and centroid decomposition"],
+Others:["m|LRU cache design","m|LFU cache design","g|SortedList (sortedcontainers)","b|Skip list","b|Bloom filter","b|Consistent hashing"]}},
+{t:"Phase 14 · Geometry, randomized & modern",w:"Week 37 (bonus)",d:"Bonus algorithms that show up in harder rounds and system design.",s:{
+Geometry:["g|Orientation / cross product","g|Convex hull","b|Sweep line","b|Point in polygon"],
+"Randomized & streaming":["g|Reservoir sampling (streams)","g|Randomized quicksort / quickselect","g|Random shuffles and weighted picks","b|Monte Carlo vs Las Vegas","b|Count-Min Sketch, HyperLogLog","b|Double-mod rolling hash"],
+"Design algorithms":["g|LRU / LFU / FIFO page replacement","g|Token bucket and sliding-window rate limiters"]}},
+{t:"Phase 15 · Interview mode",w:"Week 38+",d:"Turn knowledge into speed and pattern recognition under pressure.",s:{
+Practice:["m|Mixed, unlabeled problems","m|Company-tagged lists","m|LeetCode weekly / biweekly contests","m|Mock interviews"],
+Framework:["m|Clarify problem, constraints, edge cases","m|Brute force + complexity","m|Optimize with a pattern","m|Code, dry run, test edges","m|State final time and space"],
+Revision:["m|Mistakes notebook","m|Spaced revision: 1, 3, 7, 30 days"],
+"Constraint guide":["m|n ≤ 12 → O(n!)","m|n ≤ 25 → O(2ⁿ)","m|n ≤ 500 → O(n³)","m|n ≤ 5,000 → O(n²)","m|n ≤ 10⁶ → O(n log n)","m|n ≤ 10⁸ → O(n)"]}}
+];
+
+/* ---------- problem catalogue ---------- */
+const LCS=`1|Two Sum|E;2|Add Two Numbers|M;3|Longest Substring Without Repeating Characters|M;4|Median of Two Sorted Arrays|H;5|Longest Palindromic Substring|M;10|Regular Expression Matching|H;11|Container With Most Water|M;14|Longest Common Prefix|E;15|3Sum|M;16|3Sum Closest|M;17|Letter Combinations of a Phone Number|M;18|4Sum|M;19|Remove Nth Node From End of List|M;20|Valid Parentheses|E;21|Merge Two Sorted Lists|E;22|Generate Parentheses|M;23|Merge k Sorted Lists|H;24|Swap Nodes in Pairs|M;25|Reverse Nodes in k-Group|H;26|Remove Duplicates from Sorted Array|E;28|Find the Index of the First Occurrence in a String|E;29|Divide Two Integers|M;31|Next Permutation|M;32|Longest Valid Parentheses|H;33|Search in Rotated Sorted Array|M;34|Find First and Last Position of Element in Sorted Array|M;35|Search Insert Position|E;36|Valid Sudoku|M;37|Sudoku Solver|H;39|Combination Sum|M;40|Combination Sum II|M;41|First Missing Positive|H;42|Trapping Rain Water|H;43|Multiply Strings|M;44|Wildcard Matching|H;45|Jump Game II|M;46|Permutations|M;47|Permutations II|M;48|Rotate Image|M;49|Group Anagrams|M;50|Pow(x, n)|M;51|N-Queens|H;52|N-Queens II|H;53|Maximum Subarray|M;54|Spiral Matrix|M;55|Jump Game|M;56|Merge Intervals|M;57|Insert Interval|M;59|Spiral Matrix II|M;60|Permutation Sequence|H;61|Rotate List|M;62|Unique Paths|M;63|Unique Paths II|M;64|Minimum Path Sum|M;69|Sqrt(x)|E;70|Climbing Stairs|E;71|Simplify Path|M;72|Edit Distance|M;73|Set Matrix Zeroes|M;74|Search a 2D Matrix|M;75|Sort Colors|M;76|Minimum Window Substring|H;77|Combinations|M;78|Subsets|M;79|Word Search|M;81|Search in Rotated Sorted Array II|M;82|Remove Duplicates from Sorted List II|M;84|Largest Rectangle in Histogram|H;85|Maximal Rectangle|H;86|Partition List|M;88|Merge Sorted Array|E;89|Gray Code|M;90|Subsets II|M;91|Decode Ways|M;92|Reverse Linked List II|M;93|Restore IP Addresses|M;94|Binary Tree Inorder Traversal|E;97|Interleaving String|M;98|Validate Binary Search Tree|M;99|Recover Binary Search Tree|M;100|Same Tree|E;101|Symmetric Tree|E;102|Binary Tree Level Order Traversal|M;103|Binary Tree Zigzag Level Order Traversal|M;104|Maximum Depth of Binary Tree|E;105|Construct Binary Tree from Preorder and Inorder Traversal|M;106|Construct Binary Tree from Inorder and Postorder Traversal|M;107|Binary Tree Level Order Traversal II|M;108|Convert Sorted Array to Binary Search Tree|E;110|Balanced Binary Tree|E;112|Path Sum|E;113|Path Sum II|M;114|Flatten Binary Tree to Linked List|M;115|Distinct Subsequences|H;116|Populating Next Right Pointers in Each Node|M;118|Pascal's Triangle|E;119|Pascal's Triangle II|E;120|Triangle|M;121|Best Time to Buy and Sell Stock|E;122|Best Time to Buy and Sell Stock II|M;123|Best Time to Buy and Sell Stock III|H;124|Binary Tree Maximum Path Sum|H;125|Valid Palindrome|E;127|Word Ladder|H;128|Longest Consecutive Sequence|M;129|Sum Root to Leaf Numbers|M;130|Surrounded Regions|M;131|Palindrome Partitioning|M;132|Palindrome Partitioning II|H;133|Clone Graph|M;134|Gas Station|M;135|Candy|H;136|Single Number|E;137|Single Number II|M;138|Copy List with Random Pointer|M;139|Word Break|M;141|Linked List Cycle|E;142|Linked List Cycle II|M;143|Reorder List|M;144|Binary Tree Preorder Traversal|E;145|Binary Tree Postorder Traversal|E;146|LRU Cache|M;148|Sort List|M;149|Max Points on a Line|H;150|Evaluate Reverse Polish Notation|M;151|Reverse Words in a String|M;152|Maximum Product Subarray|M;153|Find Minimum in Rotated Sorted Array|M;154|Find Minimum in Rotated Sorted Array II|H;155|Min Stack|M;160|Intersection of Two Linked Lists|E;162|Find Peak Element|M;164|Maximum Gap|M;167|Two Sum II - Input Array Is Sorted|M;169|Majority Element|E;172|Factorial Trailing Zeroes|M;173|Binary Search Tree Iterator|M;174|Dungeon Game|H;179|Largest Number|M;187|Repeated DNA Sequences|M;188|Best Time to Buy and Sell Stock IV|H;189|Rotate Array|M;190|Reverse Bits|E;191|Number of 1 Bits|E;198|House Robber|M;199|Binary Tree Right Side View|M;200|Number of Islands|M;202|Happy Number|E;203|Remove Linked List Elements|E;204|Count Primes|M;205|Isomorphic Strings|E;206|Reverse Linked List|E;207|Course Schedule|M;208|Implement Trie (Prefix Tree)|M;209|Minimum Size Subarray Sum|M;210|Course Schedule II|M;211|Design Add and Search Words Data Structure|M;212|Word Search II|H;213|House Robber II|M;214|Shortest Palindrome|H;215|Kth Largest Element in an Array|M;216|Combination Sum III|M;217|Contains Duplicate|E;218|The Skyline Problem|H;219|Contains Duplicate II|E;220|Contains Duplicate III|H;221|Maximal Square|M;222|Count Complete Tree Nodes|E;224|Basic Calculator|H;225|Implement Stack using Queues|E;226|Invert Binary Tree|E;227|Basic Calculator II|M;229|Majority Element II|M;230|Kth Smallest Element in a BST|M;231|Power of Two|E;232|Implement Queue using Stacks|E;233|Number of Digit One|H;234|Palindrome Linked List|E;235|Lowest Common Ancestor of a Binary Search Tree|M;236|Lowest Common Ancestor of a Binary Tree|M;237|Delete Node in a Linked List|M;238|Product of Array Except Self|M;239|Sliding Window Maximum|H;240|Search a 2D Matrix II|M;241|Different Ways to Add Parentheses|M;242|Valid Anagram|E;257|Binary Tree Paths|E;260|Single Number III|M;263|Ugly Number|E;264|Ugly Number II|M;268|Missing Number|E;278|First Bad Version|E;279|Perfect Squares|M;282|Expression Add Operators|H;283|Move Zeroes|E;287|Find the Duplicate Number|M;289|Game of Life|M;292|Nim Game|E;295|Find Median from Data Stream|H;297|Serialize and Deserialize Binary Tree|H;300|Longest Increasing Subsequence|M;301|Remove Invalid Parentheses|H;303|Range Sum Query - Immutable|E;304|Range Sum Query 2D - Immutable|M;307|Range Sum Query - Mutable|M;309|Best Time to Buy and Sell Stock with Cooldown|M;310|Minimum Height Trees|M;312|Burst Balloons|H;315|Count of Smaller Numbers After Self|H;316|Remove Duplicate Letters|M;322|Coin Change|M;327|Count of Range Sum|H;329|Longest Increasing Path in a Matrix|H;332|Reconstruct Itinerary|H;337|House Robber III|M;338|Counting Bits|E;342|Power of Four|E;344|Reverse String|E;347|Top K Frequent Elements|M;349|Intersection of Two Arrays|E;352|Data Stream as Disjoint Intervals|H;354|Russian Doll Envelopes|H;368|Largest Divisible Subset|M;371|Sum of Two Integers|M;372|Super Pow|M;373|Find K Pairs with Smallest Sums|M;374|Guess Number Higher or Lower|E;377|Combination Sum IV|M;378|Kth Smallest Element in a Sorted Matrix|M;382|Linked List Random Node|M;383|Ransom Note|E;384|Shuffle an Array|M;389|Find the Difference|E;391|Perfect Rectangle|H;394|Decode String|M;398|Random Pick Index|M;399|Evaluate Division|M;402|Remove K Digits|M;406|Queue Reconstruction by Height|M;410|Split Array Largest Sum|H;415|Add Strings|E;416|Partition Equal Subset Sum|M;417|Pacific Atlantic Water Flow|M;421|Maximum XOR of Two Numbers in an Array|M;424|Longest Repeating Character Replacement|M;429|N-ary Tree Level Order Traversal|M;430|Flatten a Multilevel Doubly Linked List|M;433|Minimum Genetic Mutation|M;435|Non-overlapping Intervals|M;437|Path Sum III|M;438|Find All Anagrams in a String|M;442|Find All Duplicates in an Array|M;443|String Compression|M;448|Find All Numbers Disappeared in an Array|E;449|Serialize and Deserialize BST|M;450|Delete Node in a BST|M;451|Sort Characters By Frequency|M;452|Minimum Number of Arrows to Burst Balloons|M;455|Assign Cookies|E;456|132 Pattern|M;459|Repeated Substring Pattern|E;460|LFU Cache|H;463|Island Perimeter|E;461|Hamming Distance|E;470|Implement Rand10() Using Rand7()|M;473|Matchsticks to Square|M;474|Ones and Zeroes|M;480|Sliding Window Median|H;486|Predict the Winner|M;493|Reverse Pairs|H;494|Target Sum|M;496|Next Greater Element I|E;498|Diagonal Traverse|M;502|IPO|H;503|Next Greater Element II|M;509|Fibonacci Number|E;516|Longest Palindromic Subsequence|M;518|Coin Change II|M;523|Continuous Subarray Sum|M;525|Contiguous Array|M;526|Beautiful Arrangement|M;528|Random Pick with Weight|M;530|Minimum Absolute Difference in BST|E;538|Convert BST to Greater Tree|M;542|01 Matrix|M;543|Diameter of Binary Tree|E;547|Number of Provinces|M;556|Next Greater Element III|M;559|Maximum Depth of N-ary Tree|E;560|Subarray Sum Equals K|M;567|Permutation in String|M;572|Subtree of Another Tree|E;583|Delete Operation for Two Strings|M;587|Erect the Fence|H;589|N-ary Tree Preorder Traversal|E;590|N-ary Tree Postorder Traversal|E;593|Valid Square|M;600|Non-negative Integers without Consecutive Ones|H;605|Can Place Flowers|E;621|Task Scheduler|M;622|Design Circular Queue|M;630|Course Schedule III|H;632|Smallest Range Covering Elements from K Lists|H;637|Average of Levels in Binary Tree|E;641|Design Circular Deque|M;643|Maximum Average Subarray I|E;645|Set Mismatch|E;646|Maximum Length of Pair Chain|M;647|Palindromic Substrings|M;648|Replace Words|M;652|Find Duplicate Subtrees|M;653|Two Sum IV - Input is a BST|E;658|Find K Closest Elements|M;662|Maximum Width of Binary Tree|M;668|Kth Smallest Number in Multiplication Table|H;673|Number of Longest Increasing Subsequence|M;678|Valid Parenthesis String|M;682|Baseball Game|E;684|Redundant Connection|M;685|Redundant Connection II|H;686|Repeated String Match|M;687|Longest Univalue Path|M;688|Knight Probability in Chessboard|M;692|Top K Frequent Words|M;695|Max Area of Island|M;698|Partition to K Equal Sum Subsets|M;699|Falling Squares|H;700|Search in a Binary Search Tree|E;701|Insert into a Binary Search Tree|M;703|Kth Largest Element in a Stream|E;704|Binary Search|E;705|Design HashSet|E;706|Design HashMap|E;707|Design Linked List|M;712|Minimum ASCII Delete Sum for Two Strings|M;714|Best Time to Buy and Sell Stock with Transaction Fee|M;715|Range Module|H;720|Longest Word in Dictionary|M;721|Accounts Merge|M;724|Find Pivot Index|E;729|My Calendar I|M;732|My Calendar III|H;733|Flood Fill|E;735|Asteroid Collision|M;739|Daily Temperatures|M;740|Delete and Earn|M;741|Cherry Pickup|H;743|Network Delay Time|M;744|Find Smallest Letter Greater Than Target|E;746|Min Cost Climbing Stairs|E;752|Open the Lock|M;753|Cracking the Safe|H;762|Prime Number of Set Bits in Binary Representation|E;767|Reorganize String|M;773|Sliding Puzzle|H;778|Swim in Rising Water|H;779|K-th Symbol in Grammar|M;785|Is Graph Bipartite?|M;787|Cheapest Flights Within K Stops|M;797|All Paths From Source to Target|M;802|Find Eventual Safe States|M;805|Split Array With Same Average|H;808|Soup Servings|M;827|Making A Large Island|H;837|New 21 Game|M;841|Keys and Rooms|M;844|Backspace String Compare|E;847|Shortest Path Visiting All Nodes|H;850|Rectangle Area II|H;852|Peak Index in a Mountain Array|M;857|Minimum Cost to Hire K Workers|H;860|Lemonade Change|E;862|Shortest Subarray with Sum at Least K|H;867|Transpose Matrix|E;871|Minimum Number of Refueling Stops|H;875|Koko Eating Bananas|M;876|Middle of the Linked List|E;877|Stone Game|M;881|Boats to Save People|M;886|Possible Bipartition|M;889|Construct Binary Tree from Preorder and Postorder Traversal|M;901|Online Stock Span|M;902|Numbers At Most N Given Digit Set|H;904|Fruit Into Baskets|M;905|Sort Array By Parity|E;907|Sum of Subarray Minimums|M;912|Sort an Array|M;914|X of a Kind in a Deck of Cards|E;918|Maximum Sum Circular Subarray|M;930|Binary Subarrays With Sum|M;931|Minimum Falling Path Sum|M;933|Number of Recent Calls|E;935|Knight Dialer|M;943|Find the Shortest Superstring|H;947|Most Stones Removed with Same Row or Column|M;952|Largest Component Size by Common Factor|H;958|Check Completeness of a Binary Tree|M;968|Binary Tree Cameras|H;973|K Closest Points to Origin|M;974|Subarray Sums Divisible by K|M;977|Squares of a Sorted Array|E;980|Unique Paths III|H;983|Minimum Cost For Tickets|M;986|Interval List Intersections|M;987|Vertical Order Traversal of a Binary Tree|H;990|Satisfiability of Equality Equations|M;992|Subarrays with K Different Integers|H;994|Rotting Oranges|M;997|Find the Town Judge|E;1000|Minimum Cost to Merge Stones|H;1004|Max Consecutive Ones III|M;1005|Maximize Sum Of Array After K Negations|E;1008|Construct Binary Search Tree from Preorder Traversal|M;1011|Capacity To Ship Packages Within D Days|M;1012|Numbers With Repeated Digits|H;1020|Number of Enclaves|M;1029|Two City Scheduling|M;1032|Stream of Characters|H;1035|Uncrossed Lines|M;1039|Minimum Score Triangulation of Polygon|M;1042|Flower Planting With No Adjacent|M;1044|Longest Duplicate Substring|H;1046|Last Stone Weight|E;1047|Remove All Adjacent Duplicates In String|E;1048|Longest String Chain|M;1049|Last Stone Weight II|M;1071|Greatest Common Divisor of Strings|E;1074|Number of Submatrices That Sum to Target|H;1091|Shortest Path in Binary Matrix|M;1092|Shortest Common Supersequence|H;1094|Car Pooling|M;1095|Find in Mountain Array|H;1109|Corporate Flight Bookings|M;1122|Relative Sort Array|E;1137|N-th Tribonacci Number|E;1140|Stone Game II|M;1143|Longest Common Subsequence|M;1162|As Far from Land as Possible|M;1192|Critical Connections in a Network|H;1203|Sort Items by Groups Respecting Dependencies|H;1206|Design Skiplist|H;1209|Remove All Adjacent Duplicates in String II|M;1219|Path with Maximum Gold|M;1232|Check If It Is a Straight Line|E;1235|Maximum Profit in Job Scheduling|H;1239|Maximum Length of a Concatenated String with Unique Characters|M;1248|Count Number of Nice Subarrays|M;1249|Minimum Remove to Make Valid Parentheses|M;1254|Number of Closed Islands|M;1268|Search Suggestions System|M;1277|Count Square Submatrices with All Ones|M;1283|Find the Smallest Divisor Given a Threshold|M;1306|Jump Game III|M;1310|XOR Queries of a Subarray|M;1312|Minimum Insertion Steps to Make a String Palindrome|H;1316|Distinct Echo Substrings|H;1319|Number of Operations to Make Network Connected|M;1334|Find the City With the Smallest Number of Neighbors at a Threshold Distance|M;1351|Count Negative Numbers in a Sorted Matrix|E;1353|Maximum Number of Events That Can Be Attended|M;1356|Sort Integers by The Number of 1 Bits|E;1358|Number of Substrings Containing All Three Characters|M;1368|Minimum Cost to Make at Least One Valid Path in a Grid|H;1382|Balance a Binary Search Tree|M;1392|Longest Happy Prefix|H;1406|Stone Game III|H;1423|Maximum Points You Can Obtain from Cards|M;1438|Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit|M;1448|Count Good Nodes in Binary Tree|M;1462|Course Schedule IV|M;1463|Cherry Pickup II|H;1480|Running Sum of 1d Array|E;1482|Minimum Number of Days to Make m Bouquets|M;1483|Kth Ancestor of a Tree Node|H;1489|Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree|H;1492|The kth Factor of n|M;1514|Path with Maximum Probability|M;1547|Minimum Cost to Cut a Stick|H;1557|Minimum Number of Vertices to Reach All Nodes|M;1559|Detect Cycles in 2D Grid|M;1572|Matrix Diagonal Sum|E;1584|Min Cost to Connect All Points|M;1631|Path With Minimum Effort|M;1636|Sort Array by Increasing Frequency|E;1642|Furthest Building You Can Reach|M;1649|Create Sorted Array through Instructions|H;1671|Minimum Number of Removals to Make Mountain Array|H;1696|Jump Game VI|M;1707|Maximum XOR With an Element From Array|H;1710|Maximum Units on a Truck|E;1749|Maximum Absolute Sum of Any Subarray|M;1755|Closest Subsequence Sum|H;1765|Map of Highest Peak|M;1793|Maximum Score of a Good Subarray|H;1823|Find the Winner of the Circular Game|M;1857|Largest Color Value in a Directed Graph|H;1922|Count Good Numbers|M;1926|Nearest Exit from Entrance in Maze|M;1929|Concatenation of Array|E;1964|Find the Longest Valid Obstacle Course at Each Position|H;1971|Find if Path Exists in Graph|E;1976|Number of Ways to Arrive at Destination|M;1979|Find Greatest Common Divisor of Array|E;2034|Stock Price Fluctuation|M;2035|Partition Array Into Two Arrays to Minimize Sum Difference|H;2044|Count Number of Maximum Bitwise-OR Subsets|M;2097|Valid Arrangement of Pairs|H;2104|Sum of Subarray Ranges|M;2115|Find All Possible Recipes from Given Supplies|M;2130|Maximum Twin Sum of a Linked List|M;2187|Minimum Time to Complete Trips|M;2223|Sum of Scores of Built Strings|H;2246|Longest Path With Different Adjacent Characters|H;2290|Minimum Obstacle Removal to Reach Corner|H;2392|Build a Matrix With Conditions|H;2406|Divide Intervals Into Minimum Number of Groups|M;2596|Check Knight Tour Configuration|M;9|Palindrome Number|E;326|Power of Three|E;412|Fizz Buzz|E;771|Jewels and Stones|E;1342|Number of Steps to Reduce a Number to Zero|E;1470|Shuffle the Array|E;1512|Number of Good Pairs|E;1672|Richest Customer Wealth|E;2558|Take Gifts From the Richest Pile|E;387|First Unique Character in a String|E`;
+const CFS=`1A|Theatre Square|E;4A|Watermelon|E;71A|Way Too Long Words|E;158A|Next Round|E;231A|Team|E;26A|Almost Prime|E;230B|T-primes|M;313B|Ilya and Queries|E;466C|Number of Ways|M;816B|Karen and Coffee|M;295A|Greg and Array|M;6C|Alice, Bob and Chocolate|M;279B|Books|M;706B|Interesting drink|E;474B|Worms|E;1201C|Maximum Median|M;760B|Frodo and pillows|M;339A|Helpful Maths|E;5C|Longest Regular Bracket Sequence|H;343B|Alternating Current|M;550B|Preparing Olympiad|M;1097B|Petr and a Combination Lock|E;580C|Kefa and Park|M;1092F|Tree with Maximum Cost|H;1526C2|Potions (Hard Version)|M;158B|Taxi|E;160A|Twins|E;545C|Woodcutters|M;520B|Two Buttons|M;277A|Learning Languages|M;510C|Fox And Names|M;20C|Dijkstra?|H;862B|Mahmoud and Ehab and the bipartiteness|M;455A|Boredom|M;189A|Cut Ribbon|M;4D|Mysterious Present|H;126B|Password|H;579A|Raising Bacteria|E;339D|Xenia and Bit Operations|M;380C|Sereja and Brackets|H`;
+const HRS=`arrays-ds|Arrays - DS|E;2d-array|2D Array - DS|E;ctci-array-left-rotation|Left Rotation|E;sparse-arrays|Sparse Arrays|M;crush|Array Manipulation|H;sherlock-and-array|Sherlock and Array|E;new-year-chaos|New Year Chaos|M;minimum-swaps-2|Minimum Swaps 2|M;ctci-ransom-note|Hash Tables: Ransom Note|E;two-strings|Two Strings|E;sherlock-and-anagrams|Sherlock and Anagrams|M;count-triplets-1|Count Triplets|M;frequency-queries|Frequency Queries|M;ctci-making-anagrams|Strings: Making Anagrams|E;alternating-characters|Alternating Characters|E;sherlock-and-valid-string|Sherlock and the Valid String|M;special-palindrome-again|Special String Again|M;common-child|Common Child|M;ctci-bubble-sort|Sorting: Bubble Sort|E;mark-and-toys|Mark and Toys|E;ctci-merge-sort|Merge Sort: Counting Inversions|H;fraudulent-activity-notifications|Fraudulent Activity Notifications|M;insertionsort1|Insertion Sort - Part 1|E;quicksort1|Quicksort 1 - Partition|E;countingsort1|Counting Sort 1|E;minimum-absolute-difference-in-an-array|Minimum Absolute Difference in an Array|E;luck-balance|Luck Balance|E;greedy-florist|Greedy Florist|M;angry-children|Max Min|M;pairs|Pairs|M;maximum-subarray-sum|Maximum Subarray Sum|H;minimum-time-required|Minimum Time Required|M;ctci-ice-cream-parlor|Hash Tables: Ice Cream Parlor|M;triple-sum|Triple sum|M;climbing-the-leaderboard|Climbing the Leaderboard|M;max-array-sum|Max Array Sum|M;the-maximum-subarray|The Maximum Subarray|M;abbr|Abbreviation|M;candies|Candies|M;coin-change|The Coin Change Problem|M;balanced-brackets|Balanced Brackets|M;queue-using-two-stacks|Queue using Two Stacks|M;largest-rectangle|Largest Rectangle|M;min-max-riddle|Min Max Riddle|M;castle-on-the-grid|Castle on the Grid|M;poisonous-plants|Poisonous Plants|H;simple-text-editor|Simple Text Editor|M;equal-stacks|Equal Stacks|E;maximum-element|Maximum Element|E;torque-and-development|Roads and Libraries|M;ctci-bfs-shortest-reach|BFS: Shortest Reach in a Graph|H;find-the-nearest-clone|Find the nearest clone|M;ctci-connected-cell-in-a-grid|DFS: Connected Cell in a Grid|H;bfsshortreach|Breadth First Search: Shortest Reach|M;dijkstrashortreach|Dijkstra: Shortest Reach 2|H;kruskalmstrsub|Kruskal (MST): Really Special Subtree|M;primsmstsub|Prim's (MST): Special Subtree|M;journey-to-the-moon|Journey to the Moon|M;components-in-graph|Components in a graph|M;tree-height-of-a-binary-tree|Tree: Height of a Binary Tree|E;is-binary-search-tree|Is This a Binary Search Tree?|M;binary-search-tree-lowest-common-ancestor|Binary Search Tree: Lowest Common Ancestor|E;binary-search-tree-insertion|Binary Search Tree: Insertion|E;tree-huffman-decoding|Tree: Huffman Decoding|M;tree-level-order-traversal|Tree: Level Order Traversal|E;tree-top-view|Tree: Top View|M;tree-preorder-traversal|Tree: Preorder Traversal|E;tree-inorder-traversal|Tree: Inorder Traversal|E;swap-nodes-algo|Swap Nodes [Algo]|M;reverse-a-linked-list|Reverse a linked list|E;ctci-linked-list-cycle|Linked Lists: Detect a Cycle|E;find-the-merge-point-of-two-joined-linked-lists|Find Merge Point of Two Lists|E;insert-a-node-into-a-sorted-doubly-linked-list|Inserting a Node Into a Sorted Doubly Linked List|E;reverse-a-doubly-linked-list|Reverse a doubly linked list|E;merge-two-sorted-linked-lists|Merge two sorted linked lists|E;delete-duplicate-value-nodes-from-a-sorted-linked-list|Delete duplicate-value nodes from a sorted linked list|E;qheap1|QHEAP1|E;jesse-and-cookies|Jesse and Cookies|E;find-the-running-median|Find the Running Median|H;minimum-average-waiting-time|Minimum Average Waiting Time|H;contacts|Contacts|M;no-prefix-set|No Prefix Set|H;the-power-sum|The Power Sum|M;crossword-puzzle|Crossword Puzzle|M;recursive-digit-sum|Recursive Digit Sum|M;password-cracker|Password Cracker|M;ctci-recursive-staircase|Recursion: Davis' Staircase|M;ctci-fibonacci-numbers|Recursion: Fibonacci Numbers|E;lonely-integer|Lonely Integer|E;flipping-bits|Flipping bits|E;sansa-and-xor|Sansa and XOR|M;maximizing-xor|Maximizing XOR|E;counter-game|Counter game|M;sum-vs-xor|Sum vs XOR|E`;
+
+/* ---------- study cards: "learn;learn | LeetCode ids | Codeforces ids | HackerRank slugs | Codeforces tag,rating" ---------- */
+const D={
+"Big-O, Ω, Θ":"Count basic operations as a function of n;Drop constants and lower-order terms;Sequential blocks add, nested loops multiply;Halving loops give log n;Best, average and worst case;Common classes: 1, log n, n, n log n, n², 2ⁿ, n!;Space complexity incl. recursion stack|1 217 704 509|4A 1A||implementation,800-1000",
+"Amortized analysis":"Dynamic array doubling (why append is O(1));Aggregate method;Why insert(0) and pop(0) on a list are O(n);Monotonic stack: each item pushed and popped once;Sliding window: each pointer moves at most n times|232 739 3||",
+"Recursion basics":"Base case and recursive case;Call stack and stack frames;Drawing a recursion tree;Parameterized vs functional recursion;Tail vs head recursion;Recursion on arrays and strings;Python recursion limit and why deep recursion fails|509 344 231 326 50 779||recursive-digit-sum ctci-fibonacci-numbers|",
+"Master Theorem":"Form T(n) = aT(n/b) + f(n);The three cases;Merge sort → O(n log n);Binary search → O(log n);When the theorem does not apply|704 912 50||",
+"list, dict, set, tuple costs":"list: append/pop O(1), insert/pop(0) O(n);x in list O(n) vs x in set O(1);dict get/set O(1) average;Slicing copies: O(k);Tuples as hashable dict keys;enumerate, zip, sorted(key=…);Creating 2D lists correctly: [[0]*m for _ in range(n)]|1929 1470 1480 1672 217 771||arrays-ds 2d-array ctci-array-left-rotation|",
+"collections: deque, defaultdict, Counter":"deque append/appendleft/pop/popleft O(1);deque(maxlen=k) windows;defaultdict(list) for graphs, defaultdict(int) for counts;Counter, most_common(k), counter arithmetic;OrderedDict.move_to_end for LRU|1512 387 383 933||ctci-ransom-note two-strings sparse-arrays|",
+"heapq":"heappush, heappop, heapify;nlargest / nsmallest;Push tuples (priority, tiebreak, item);Max-heap by pushing negatives;heapreplace and heappushpop|1046 2558||jesse-and-cookies|",
+"bisect":"bisect_left vs bisect_right;insort to keep a list sorted;Count of x = right - left;key= argument (Python 3.10+);Using bisect in LIS|35 744 1351||climbing-the-leaderboard|",
+"functools.lru_cache":"@cache vs @lru_cache(None);Arguments must be hashable (use tuples);cache_clear() between test cases;Recursion depth limits with memoization;When to switch to tabulation|509 1137 70||ctci-recursive-staircase|",
+"sys.setrecursionlimit and fast input":"sys.setrecursionlimit(10**6);threading.stack_size trick for deep DFS;input = sys.stdin.readline;Read all tokens with sys.stdin.buffer.read().split();Print once with '\\n'.join(...)|412 9 1342|4A 71A 158A 231A||implementation,800-900",
+"Euclid's GCD and LCM":"gcd(a, b) = gcd(b, a % b);math.gcd and math.lcm;lcm = a * b // gcd;O(log min(a, b));GCD of a whole array with reduce|1979 1071 914|||number theory,800-1200",
+"Sieve of Eratosthenes":"Mark multiples starting from i*i;Why O(n log log n);bytearray sieve for speed in Python;Count primes up to n;Precompute once, answer many queries|204 762|26A 230B||number theory,1000-1400",
+"Fast (binary) exponentiation":"Square-and-multiply using bits of the exponent;Iterative vs recursive;Built-in pow(a, b, mod);Negative exponents;Matrix exponentiation for Fibonacci-type recurrences|50 372 1922|||math,1200-1600",
+"Modular arithmetic":"(a + b) % m and (a * b) % m;(a - b + m) % m for subtraction;Why 10**9 + 7;Division needs a modular inverse;Taking mod at every step of DP|1922 935 62|||math,1100-1500",
+"Extended Euclid and modular inverse":"Solve ax + by = gcd(a, b);Inverse exists only if gcd(a, m) = 1;pow(a, -1, m) in Python 3.8+;Fermat: a^(m-2) mod prime m||||number theory,1400-1800",
+"nCr with factorials + inverse, Pascal's triangle":"Precompute fact[] and inv_fact[];nCr = fact[n]·inv[r]·inv[n-r] mod p;math.comb for small values;Pascal recurrence C(n,k) = C(n-1,k-1) + C(n-1,k);Stars and bars counting|118 119 62|||combinatorics,1200-1700",
+"Prime factorization (SPF sieve)":"Trial division up to √n;Smallest prime factor sieve;Factorize many numbers fast;Number and sum of divisors from exponents|263 264 1492 952|||number theory,1200-1700",
+"Segmented sieve, Euler's totient, CRT":"Sieve a range [L, R] with primes up to √R;φ(n) from prime factors;Totient sieve;Chinese Remainder Theorem for systems of congruences||||number theory,1700-2100",
+"Miller-Rabin and Pollard's Rho":"Write n-1 = d·2^s;Witness loop with fixed bases for 64-bit;Pollard's Rho with Floyd cycle detection;Combine both to factor big numbers||||number theory,2000-2400",
+
+"Arrays and 2D matrices":"Indexing, traversal and in-place updates;Reverse and rotate an array;Prefix and suffix arrays;Row/column indexing in matrices;Direction arrays for neighbours|1929 1480 189 867||arrays-ds 2d-array ctci-array-left-rotation sparse-arrays|implementation,800-1200",
+"Strings":"Strings are immutable: build with a list and ''.join;ord / chr and character counts of 26;isalnum, lower, split, strip;Palindrome checks;Reversing words;Run-length encoding|344 14 151 443|71A|alternating-characters ctci-making-anagrams|strings,800-1300",
+"HashMap and HashSet":"How hashing works and collisions;dict and set operations;Frequency maps;Seen-set to detect duplicates;Tuple and frozenset keys;Design your own hash map|217 1 242 705 706||ctci-ransom-note two-strings|",
+"Hashing / frequency counting":"Counter for frequencies;Complement lookup (target - x);Group by sorted key or count tuple;Map value → index;Bucket sort by frequency;Hash set for O(1) sequence checks|1 242 383 205 49 347 128 36||sherlock-and-anagrams count-triplets-1 frequency-queries ctci-ice-cream-parlor|hashing,1100-1500",
+"Prefix sum and difference array":"prefix[i+1] = prefix[i] + a[i];Range sum in O(1);Prefix sum + hashmap for subarray counts;Difference array for range updates;2D prefix sums;Prefix products (left × right)|1480 303 724 238 560 525 974 1109 304 1074|313B 466C 816B 295A|sherlock-and-array crush|",
+"Two pointers":"Opposite ends on sorted data;Same-direction read/write pointers;Skip duplicates while moving pointers;Sort first, then two pointers;Greedy pointer moves: always move the weaker side|125 344 283 26 977 167 881 15 11 16 18 42|6C 279B|pairs|two pointers,1100-1600",
+"Sliding window":"Fixed window: add right, drop left;Variable window: expand, shrink while invalid;Track counts with a dict;Exactly(K) = atMost(K) - atMost(K-1);Deque for window max/min;Pick from both ends = window in the middle|643 219 3 424 567 438 209 1004 904 1423 76 992 239|279B|angry-children|two pointers,1200-1700",
+"Intervals":"Sort by start time;Merge when start ≤ last end;Sort by end for max non-overlapping;Sweep line with +1/-1 events;Min-heap of end times for rooms;Intersection of two sorted lists|56 57 986 435 452 1094 732||",
+"Matrix traversal":"Spiral with four boundaries;Rotate = transpose + reverse rows;In-place markers using first row/column;Direction arrays dr/dc;Diagonals: i+j and i-j are constant|867 1572 54 59 48 73 498 289||2d-array|",
+"Cyclic sort":"Place value v at index v-1;Swap until each spot is correct;Scan for misplaced values → missing / duplicate;Works for numbers in range 1..n|268 448 645 442 287 41||",
+"Index-as-hash marking":"Flip sign at index abs(x)-1 to mark seen;Second pass: positives are missing;Restore the array if required|448 442 41||",
+"Kadane's algorithm":"cur = max(x, cur + x);Track the global best;Return start and end indices;Circular version: total - min subarray;Product version tracks max and min|53 121 918 152 1749||max-array-sum the-maximum-subarray|",
+"Dutch National Flag":"Three pointers low, mid, high;Invariants for each region;One pass, O(1) space|905 75 283||",
+"Boyer-Moore majority vote":"Candidate and count that cancel out;Verify with a second pass;Two candidates for the n/3 version|169 229||",
+"Prefix sum + HashMap":"Store counts of prefix sums seen so far;Look up prefix - k;Initialise {0: 1};Modulo version for divisibility;Balance trick: map 0 → -1|560 525 523 974 930 1248||",
+"Next permutation":"Find the first dip from the right;Swap with the next larger element on the right;Reverse the suffix|31 556 46 60||",
+"Floyd's cycle on arrays":"Treat value as a next pointer;Phase 1: slow and fast meet;Phase 2: find the entry = duplicate|202 141 287||",
+"Reservoir sampling":"Keep the i-th item with probability 1/i (or k/i);Proof by induction;Works on streams of unknown length|382 398||",
+"Fisher-Yates shuffle":"Swap i with random j in [i, n-1];Why the naive shuffle is biased;random.randint bounds|384 528||",
+"Extended Moore voting (n/k)":"Keep k-1 candidates;Decrement all when a new value arrives;Verify counts afterwards|169 229||",
+
+"Comparison vs non-comparison sorts":"Ω(n log n) lower bound for comparison sorts;Counting and radix beat it with bounded keys;Choosing the right sort for the data|912 1122 164||countingsort1|",
+"Stability and in-place sorting":"Stable = equal keys keep their order;Python's sort is stable → multi-key sorts;key= and tuple keys;In-place vs extra memory|1636 451 179||mark-and-toys|",
+"Bubble, selection, insertion sort":"Bubble: adjacent swaps, early exit;Selection: pick the minimum;Insertion: shift into place, fast on nearly sorted data;All O(n²)|912|339A|ctci-bubble-sort insertionsort1|",
+"Merge sort":"Split, sort halves, merge;O(n) merge with two pointers;Stable sort;Count inversions while merging;Bottom-up version|88 912|||",
+"Quick sort":"Lomuto and Hoare partitions;Random pivot avoids O(n²);3-way partition for duplicates;In-place recursion|75 912||quicksort1|",
+"Heap sort":"Build a max-heap;Swap root with the end and sift down;O(n log n), in-place, not stable|912|||",
+"Counting, radix and bucket sort":"Counting sort for small ranges;LSD radix sort by digits;Bucket sort by value range or frequency|1122 451 347 164||countingsort1|",
+"Timsort":"Detect natural runs;Merge runs with galloping;Why sorted() is fast on partly sorted data|912||",
+"Shell sort and introsort":"Gap sequences;Introsort = quicksort + heapsort + insertion sort|912||",
+"Classic binary search":"lo, hi, mid template;lo <= hi vs lo < hi;First and last occurrence;Avoid off-by-one with clear invariants|704 35 278 374 69 34|706B||binary search,1000-1300",
+"Binary search on rotated arrays":"One half is always sorted;Decide which half holds the target;Duplicates break the rule (II);Peak and mountain arrays|852 153 33 162 81 154 1095||",
+"Binary search on the answer":"Write a monotonic check can(x);Search over the range of answers;Minimise the maximum / maximise the minimum;Template: first value where can(x) is True|875 1011 1283 1482 2187 410|1201C 760B|minimum-time-required|binary search,1300-1800",
+"Binary search on a 2D matrix":"Flattened index r = mid // m, c = mid % m;Staircase search from the top-right;Binary search on value range for kth smallest|74 240 378 668||",
+"Merge-sort counting":"Count pairs across halves while merging;Inversion count;Pairs that satisfy a custom condition;Counting smaller elements to the right|315 493 327||ctci-merge-sort|",
+"Binary search, lower/upper bound":"lower_bound = first ≥ x;upper_bound = first > x;bisect_left / bisect_right equivalents;Count of x = upper - lower|35 744 34 1351|706B 474B|climbing-the-leaderboard|",
+"Ternary search":"Unimodal functions;Shrink the range by thirds;Binary search on the slope instead|852 162|||ternary search,1500-2000",
+"Exponential, interpolation and jump search":"Exponential search for unknown size;Interpolation for uniform data;Jump √n blocks then scan|704||",
+"Quickselect":"Partition, then recurse into one side only;Average O(n), worst O(n²);Random pivot|215 973 347||",
+"Median of medians":"Groups of 5 and their medians;Guaranteed good pivot;Worst-case O(n) selection|215||",
+
+"Singly linked list":"Node class with val and next;Insert/delete at head, tail and index;Traverse, length, search;Draw pointer diagrams before coding|707 203 237 876||reverse-a-linked-list merge-two-sorted-linked-lists delete-duplicate-value-nodes-from-a-sorted-linked-list|",
+"Doubly linked list":"prev and next pointers;O(1) delete when you hold the node;Sentinel head and tail;Used inside LRU cache|707 430 146||reverse-a-doubly-linked-list insert-a-node-into-a-sorted-doubly-linked-list|",
+"Circular linked list":"Tail points back to head;Detect the end by revisiting head;Josephus problem|1823 61||",
+"Fast & slow pointers":"Middle of the list;Cycle detection;Find the cycle start;Palindrome via middle + reverse|876 141 234 202 142 287 143||ctci-linked-list-cycle|",
+"In-place reversal":"prev / cur / nxt three-pointer loop;Reverse a sublist m..n;Reverse in groups of k;Recursive reversal|206 92 24 61 25||reverse-a-linked-list|",
+"Dummy node technique":"Dummy before head removes edge cases;Build result lists;Remove nodes safely|21 203 82 86 19 2||",
+"Merge pattern":"Two-pointer merge;Merge k lists with a heap;Divide-and-conquer merging|21 88 148 23||merge-two-sorted-linked-lists|",
+"Floyd's cycle detection":"Slow moves 1, fast moves 2;Meeting means a cycle;Reset one pointer to head to find the entry;Why the entry proof works|141 202 142 287||ctci-linked-list-cycle|",
+"Reverse a list (iterative + recursive)":"Iterative with three pointers;Recursive: reverse the rest, fix next.next;Reverse second half for palindromes|206 234 2130 92||reverse-a-linked-list reverse-a-doubly-linked-list|",
+"Reverse in k-groups":"Count k nodes ahead;Reverse the group;Reconnect previous tail to new head;Leave the remainder as is|24 25||",
+"Merge sort on a linked list":"Find the middle with slow/fast;Split into halves;Merge sorted halves;O(n log n) time, O(log n) stack|876 21 148||",
+"Brent's cycle detection":"Power-of-two teleporting pointer;Fewer steps than Floyd in practice|141 142||",
+"Intersection of two lists":"Switch heads trick: a+b = b+a;Length difference method|160||find-the-merge-point-of-two-joined-linked-lists|",
+
+"Stack":"LIFO with list append/pop;Peek with stack[-1];Uses: undo, matching, DFS;Empty-stack checks|20 682 844 1047||maximum-element balanced-brackets equal-stacks|",
+"Queue and circular queue":"FIFO with collections.deque;Circular array with head and size;Queues in BFS|933 622 1823||queue-using-two-stacks|",
+"Deque":"Operations at both ends in O(1);Monotonic deque;0-1 BFS|641 933|||",
+"Stack via queues, queue via stacks":"Two-stack queue, amortized O(1);One-queue stack by rotating|225 232||queue-using-two-stacks|",
+"Basic stack matching":"Push openers, pop on closers;Remove adjacent duplicates;Simplify paths;Nested decoding with two stacks|20 1047 71 394 1209 32|5C 343B|balanced-brackets|",
+"Monotonic stack":"Keep the stack increasing or decreasing;Popping = answer found for the popped item;Store indices, not values;Circular arrays: loop 2n;Contribution technique for subarray sums|496 739 503 901 402 316 456 84 907 2104 42||largest-rectangle min-max-riddle poisonous-plants|",
+"Monotonic deque":"Front holds the best index;Pop from back while worse;Pop from front when out of window|239 1438 1696 862||",
+"Expression parsing":"Operator precedence;Value stack + operator stack;Handle unary minus and parentheses;Recursion for nested expressions|150 227 224 394 241 282||simple-text-editor|",
+"Balanced parentheses":"Stack of openers;Counter-only version for one type;Greedy range of open counts (with *);Index stack for longest valid|20 678 1249 32|5C|balanced-brackets|",
+"Infix → postfix / prefix + evaluation":"Precedence and associativity;Operator stack while scanning;Evaluate postfix with a value stack|150 227 224||",
+"Shunting Yard":"Output queue + operator stack;Pop while top has higher precedence;Parentheses handling|227 224||",
+"Largest rectangle in histogram":"Previous and next smaller element;Width = right - left - 1;Single pass with sentinel 0;Extend to matrices row by row|84 85 1793||largest-rectangle|",
+"Sliding window maximum":"Deque of indices in decreasing value order;Pop expired front;Result from the front|239 1696||",
+"Stock span":"Stack of (price, span);Merge spans while popping|901 739||",
+"Celebrity problem":"Candidate elimination in O(n);Verify the candidate|997||",
+"O(1) min stack":"Store (value, current min) pairs;Encoded 2*val - min trick|155||maximum-element|",
+
+"Recursion tree and choice diagram":"Draw one level per decision;Leaves are answers;Counting calls gives complexity|17 78 46||",
+"State space tree":"Nodes are partial solutions;Valid vs complete states;Where to prune|77 22||",
+"Pruning":"Stop when the sum exceeds target;Sort to break early;Skip duplicates at the same depth;Check feasibility before recursing|39 40 90 47 698||",
+"Subsets (include / exclude)":"Include / exclude recursion;Iterative doubling;Bitmask enumeration;Skip duplicates after sorting|78 90 1239|550B||bitmasks,1000-1500",
+"Permutations":"used[] array;Swap-based in-place generation;Handling duplicates;Find the k-th permutation directly|46 47 526 60||",
+"Combinations / combination sum":"Start index to avoid reuse;Reuse allowed vs not allowed;Fixed size k;Pruning when sum > target|17 77 39 216 40||the-power-sum|",
+"Constraint satisfaction":"Validity checks with sets;Place, recurse, undo;Order variables by fewest options|36 51 52 37||crossword-puzzle|",
+"Partitioning":"Cut points in a string;Validate each piece;Memoise repeated suffixes|131 93 698 473||password-cracker|",
+"Grid path search":"Mark visited, explore 4 directions, unmark;Collect all paths or the best one|79 1219 980 212||",
+"N-Queens":"Place one queen per row;Sets for columns, r-c and r+c diagonals;Build board strings for output;Count-only variant (II);Bitmask speed-up|51 52||",
+"Sudoku solver":"Row, column and box sets;Pick the next empty cell;Try 1–9 and undo;Choose the cell with fewest options|36 37||",
+"Rat in a maze":"Grid DFS with visited;Collect all paths in D, L, R, U order;Count paths vs list paths|62 63 1219 980||",
+"Word search":"DFS from each cell matching the first letter;Temporarily mark the cell;Trie for many words|79 212||",
+"Generate parentheses":"Track open and close counts;Add ')' only if close < open;Remove invalid with BFS / backtracking|22 301||",
+"Palindrome partitioning":"Try every cut that forms a palindrome;Precompute palindrome table;Min cuts with DP|131 132||",
+"Knight's tour (Warnsdorff)":"8 knight moves;Backtrack over the board;Warnsdorff: go to the square with fewest onward moves|2596 688||",
+"M-coloring":"Assign colours vertex by vertex;Check neighbours;Backtrack on conflict|1042 785||",
+"Hamiltonian path / cycle":"Visit every vertex once;Backtracking with visited set;Bitmask DP version|980 847||",
+"Tower of Hanoi":"Move n-1 to helper, move the largest, move n-1 back;2ⁿ - 1 moves;Recursion as a proof by induction||||",
+"Branch and bound":"Upper/lower bounds to prune;Best-first search with a heap;Fractional bound for knapsack||",
+"Meet in the middle":"Split into two halves;Enumerate 2^(n/2) sums each;Sort one half, binary search the other|1755 2035 805||",
+"Merge sort and quick sort (revisit)":"Divide, conquer, combine;Recurrence and Master Theorem|912 148||",
+"Closest pair of points":"Sort by x;Recurse on halves;Check the strip within d sorted by y;O(n log n)|973|||geometry,divide and conquer,1800-2200",
+"Karatsuba multiplication":"Three multiplications instead of four;O(n^1.585);Big-number string math first|415 43||",
+"Strassen matrix multiplication":"7 recursive multiplications;O(n^2.81);Why it's rarely used in interviews||||",
+"FFT polynomial multiplication":"Roots of unity;Evaluate, multiply, interpolate;O(n log n) convolution||||fft,2000-2600",
+
+"Binary tree":"TreeNode class;Height vs depth;Recursion on left and right;Build a tree from a level-order list|104 100 226 101 572||tree-height-of-a-binary-tree|trees,1000-1500",
+"Binary search tree":"left < node < right;Search, insert, delete in O(h);Inorder gives sorted order;Skewed trees and balancing|700 701 450 98 230||binary-search-tree-insertion is-binary-search-tree|",
+"N-ary tree":"children list instead of left/right;Pre/post order and level order|589 590 559 429||",
+"Complete / full / perfect trees":"Definitions and node counts;Check completeness with BFS;Count nodes in O(log² n)|222 116 958||",
+"DFS: pre / in / post order":"Recursive templates;What each order is used for;Iterative with an explicit stack|144 94 145 589||tree-preorder-traversal tree-inorder-traversal|",
+"BFS level order":"Queue with level size loop;Zigzag by direction flag;Right view = last per level;Width with indices|102 637 107 103 199 662 116||tree-level-order-traversal|",
+"Bottom-up recursion":"Return info to the parent (height, sum, flag);Update a global answer at each node;Return a tuple for several values|104 110 543 1448 337 124 968||",
+"Root-to-leaf paths":"Carry the path or running sum down;Backtrack after the leaf;Prefix sums for any downward path|112 257 113 129 437||",
+"Tree construction":"Preorder gives the root, inorder splits sides;Index map for O(n);Build balanced BST from sorted array|108 105 106 1008 889||",
+"Views and vertical traversal":"Track column with BFS;Top and bottom view per column;Sort by (col, row, val)|199 987||tree-top-view|",
+"BST property: inorder is sorted":"Use inorder to validate or find kth;Recover swapped nodes;Two-pointer search on a BST|530 653 98 230 538 99||is-binary-search-tree|",
+"Iterative traversals with a stack":"Preorder with one stack;Inorder: go left, pop, go right;Postorder with two stacks or reverse|144 94 145 173||",
+"Lowest common ancestor":"BST: split point by value;Binary tree: recurse, return non-null sides;Parent pointers + set|235 236||binary-search-tree-lowest-common-ancestor|",
+"Diameter of a tree":"Longest path = left height + right height;Global max while returning height;Two BFS for general trees|543 687|||trees,1300-1700",
+"Maximum path sum":"Gain = max(0, child gain);Answer through node = val + left + right;Return val + max(left, right)|124||",
+"Build tree from inorder + pre/post":"Root from preorder/postorder;Split inorder by root index;Hash map of value → index|105 106 889||",
+"Serialize & deserialize":"Preorder with null markers;Level order with queue;BST needs no null markers|297 449 652||",
+"Validate, insert, delete in BST":"Validate with (low, high) bounds;Insert by walking down;Delete: leaf, one child, two children (successor)|701 98 450||is-binary-search-tree binary-search-tree-insertion|",
+"Morris traversal":"Thread the predecessor's right pointer;Inorder in O(1) space;Restore the tree|94 99||",
+"Flatten tree to linked list":"Reverse postorder with a prev pointer;Morris-style rewiring|114 430||",
+"BST iterator":"Stack of left path;next() and hasNext() in amortized O(1)|173 653||",
+"Binary lifting":"up[k][v] = 2^k-th ancestor;Lift deeper node, then both together;LCA in O(log n)|1483|||trees,1800-2200",
+"Euler tour flattening":"Entry/exit times;Subtree = contiguous range;Combine with Fenwick or segment tree||||trees,data structures,1800-2200",
+"AVL, Red-Black, B / B+ trees (concepts)":"Balance factor and LL, RR, LR, RL rotations;Red-black colour rules;B-tree nodes holding many keys;Why databases use B+ trees|110 1382||",
+"Treap and splay tree":"Treap = BST + heap priorities;Split and merge;Splay brings accessed node to root||||data structures,2000-2400",
+
+"Min-heap and max-heap":"Heap property;heapq is a min-heap;Max-heap with negatives|1046 703 215||qheap1 jesse-and-cookies|",
+"Heap as an array, heapify":"Children at 2i+1 and 2i+2;Sift up and sift down;heapify in O(n)|912||qheap1|",
+"Top K elements":"Min-heap of size k for top-k largest;Bucket sort alternative;Quickselect alternative|703 215 347 692 973 451 658||",
+"K-way merge":"Push the first element of each list;Pop smallest, push its next;Track (value, list, index)|23 373 378 632||",
+"Two heaps":"Max-heap for lower half, min-heap for upper;Rebalance sizes;Median from tops|295 502 480||find-the-running-median|",
+"Heap + greedy scheduling":"Sort by time, heap by priority;Count-based scheduling;Replace worst choice when over budget|1642 621 767 1353 857 871|1526C2|minimum-average-waiting-time jesse-and-cookies|",
+"Build heap in O(n)":"Sift down from n//2 - 1 to 0;Why the sum of heights is O(n)|912||",
+"Median from data stream":"Two heaps balanced within one;Sliding version needs deletion|295 480||find-the-running-median|",
+"Merge K sorted lists":"Heap of heads;Divide and conquer pairs;O(N log k)|23 378||",
+"Lazy deletion":"Mark items as deleted in a dict;Drop stale items when they reach the top|2034 480||",
+"Indexed PQ, Fibonacci and binomial heaps":"Decrease-key operation;Fibonacci heap amortized bounds;Why Python just pushes duplicates instead||||",
+
+"Greedy choice property":"Local best choice leads to global best;Sort first, then pick;Spot when greedy fails|455 860 605 1005|158B 160A|minimum-absolute-difference-in-an-array luck-balance greedy-florist|greedy,1000-1500",
+"Exchange argument proof":"Assume an optimal answer differs;Swap to match greedy without getting worse;Practise proving your sort order|1029 406 435||",
+"Activity selection / N meetings":"Sort by end time;Pick if start ≥ last end;Count max non-overlapping|646 435 452 1353|545C||",
+"Fractional knapsack":"Sort by value/weight;Take whole items, then a fraction;Why 0/1 knapsack needs DP|1710||",
+"Jump Game I/II":"Track farthest reachable;BFS-like levels for min jumps;Reachability with zeros|55 45 1306||",
+"Gas station":"Total gas ≥ total cost means a solution exists;Reset start when tank < 0|134||",
+"Job sequencing with deadlines":"Sort by profit, place in latest free slot;DSU to find free slots fast;Weighted version needs DP + binary search|630 1235||",
+"Minimum platforms":"Sort arrivals and departures;Two-pointer sweep;Heap of end times|1094 2406 732||",
+"Non-overlapping intervals":"Sort by end;Count removals;Arrows to burst balloons|435 452||",
+"Huffman coding":"Min-heap of frequencies;Merge two smallest;Prefix-free codes;Decode by walking the tree|||tree-huffman-decoding|",
+"Candy (two-pass greedy)":"Left-to-right pass;Right-to-left pass;Take the max of both|135||candies|",
+"Coin change: when greedy fails":"Canonical coin systems;Counter-example {1, 3, 4} for 6;Switch to DP|860 322||coin-change|",
+
+"Directed / undirected, weighted / unweighted":"Edge direction and weights;Degree, in-degree, out-degree;Paths, cycles, connectivity|997 1971 1557||",
+"Adjacency list, matrix, edge list":"defaultdict(list) adjacency;Matrix for dense graphs;Edge list for Kruskal;Building from input|1971 841 547||",
+"DAGs and connected components":"Count components with DFS/BFS/DSU;DAG has a topological order;Reasoning on the reversed graph|547 1319 802||components-in-graph|",
+"Grid as a graph, implicit graphs":"Cells as nodes, 4/8 neighbours;States as nodes (locks, words);Generate neighbours on the fly|733 200 752 127||castle-on-the-grid|",
+"Grid BFS / DFS":"Flood fill;Count islands;Border-connected regions;Reverse search starting from the borders|733 463 200 695 1254 1020 130 417||ctci-connected-cell-in-a-grid castle-on-the-grid|dfs and similar,1200-1600",
+"Multi-source BFS":"Push all sources at time 0;Distance spreads level by level;Distance to the nearest source for every cell|994 542 1162 1765||",
+"Cycle detection":"Undirected: parent check or DSU;Directed: recursion stack / colours;Kahn's count < n means cycle|684 207 802 1559||",
+"Topological ordering":"Kahn's BFS with in-degrees;DFS post-order reversed;Detect impossible orders|207 210 2115 310 1462 1203 2392|510C||",
+"Shortest path":"Unweighted → BFS;0/1 weights → 0-1 BFS;Non-negative → Dijkstra;Negative → Bellman-Ford;All pairs → Floyd-Warshall|1091 743 787 1514 1631 1976 1334||bfsshortreach dijkstrashortreach|shortest paths,1500-1900",
+"Union-Find connectivity":"find with path compression;union by rank/size;Count components;Detect cycles;Union on equal values or shared emails|547 684 1319 990 721 947 827|277A|journey-to-the-moon components-in-graph torque-and-development|dsu,1300-1800",
+"BFS":"deque queue;Mark visited when pushing;Level loop for distances;Parent map to rebuild the path|1971 841 1091 127|520B|bfsshortreach ctci-bfs-shortest-reach|",
+"DFS (recursive + iterative)":"Recursive DFS with visited;Iterative DFS with a stack;Enumerate all paths in a DAG;Copy a graph with a node-to-copy map|1971 547 797 200 133|580C|ctci-connected-cell-in-a-grid|dfs and similar,1200-1600",
+"Bidirectional BFS":"Search from both ends;Expand the smaller frontier;Stop when frontiers meet|433 752 127||",
+"Iterative deepening DFS":"Depth-limited DFS with growing limit;Memory of DFS, optimality of BFS|752||",
+"Undirected cycle: DFS parent / DSU":"Visited neighbour that isn't the parent → cycle;DSU: union of already-connected nodes → cycle|684 1559||",
+"Directed cycle: 3-colour DFS":"White, grey, black states;Grey neighbour → back edge → cycle|207 802||",
+"Kahn's algorithm (BFS topo sort)":"Compute in-degrees;Queue all zero in-degree nodes;Pop, append, decrement neighbours|207 210 2115 1203|510C||",
+"DFS topological sort":"Post-order push, then reverse;Combine with cycle detection;Longest path in DAG with memo|210 329||",
+"BFS on unweighted graphs":"Each edge has cost 1;First visit = shortest distance;Grid shortest path with 8 directions|1926 1091 127|520B|bfsshortreach|",
+"0-1 BFS":"Deque: push front for 0, back for 1;O(V + E)|1368 2290||",
+"Dijkstra's algorithm":"dist array + min-heap of (dist, node);Skip stale entries when d > dist[u];Relax edges;Why negative weights break it;Dijkstra on grids (min effort);Count the number of shortest paths|743 1514 1631 1976 1334 778|20C|dijkstrashortreach|shortest paths,1500-1900",
+"Bellman-Ford":"Relax all edges V-1 times;One more round detects a negative cycle;Limited-stops variant uses a copy of dist|743 787||",
+"Floyd-Warshall":"dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]);k must be the outer loop;O(V³);Transitive closure|1334 1462 399||",
+"Shortest path in a DAG":"Topological order then relax;Works with negative edges;Longest path too|329 1976||",
+"A* search":"f = g + h;Admissible heuristic such as Manhattan distance;Heap ordered by f|1091 773||",
+"SPFA":"Queue-based Bellman-Ford;Fast on average, bad worst case|787|||shortest paths,1800-2200",
+"Johnson's algorithm":"Reweight with Bellman-Ford potentials;Then Dijkstra from each node||||shortest paths,2000-2400",
+"Dial's algorithm":"Buckets indexed by distance;Small integer weights|1368||",
+"Kruskal's algorithm":"Sort edges by weight;Add edge if DSU says different components;Stop at V-1 edges|1584 1489||kruskalmstrsub|",
+"Prim's algorithm":"Grow from one node;Min-heap of crossing edges;Dense graph O(V²) version|1584||primsmstsub|",
+"Borůvka's algorithm":"Each component picks its cheapest edge;Merge in log V rounds|1584||",
+"Union by rank + path compression":"parent[] and rank[]/size[];find with path compression;Nearly O(1) per operation;Weighted DSU for ratios|547 684 1319 990 721 947 827 685|277A|journey-to-the-moon components-in-graph|dsu,1300-1900",
+"Bipartite check":"2-colour with BFS/DFS;Odd cycle = not bipartite;DSU alternative|785 886|862B||",
+"Kosaraju's SCC":"DFS for finish order;Reverse the graph;DFS in reverse finish order||||dfs and similar,graphs,1700-2100",
+"Tarjan's SCC, bridges, articulation points":"Discovery time and low-link;Bridge if low[v] > disc[u];Articulation point rules for root and non-root|1192|||graphs,1800-2200",
+"Hierholzer's Eulerian path":"Degree conditions for Euler path/circuit;DFS that appends on backtrack;Reverse the result|332 2097 753||",
+"Ford-Fulkerson / Edmonds-Karp":"Residual graph;Augment along BFS paths;Max-flow = min-cut||||flows,2000-2500",
+"Dinic's algorithm":"Level graph with BFS;Blocking flow with DFS;O(V²E)||||flows,2100-2600",
+"Hopcroft-Karp":"Maximum bipartite matching;Layers of augmenting paths;O(E√V)||||graph matchings,1900-2400",
+"Hungarian algorithm":"Assignment problem;Cost matrix reduction;O(n³)||||graph matchings,2200-2700",
+
+"Overlapping subproblems":"Spot repeated calls in the recursion tree;Memoise with a dict or lru_cache|509 70 1137||ctci-fibonacci-numbers|",
+"Optimal substructure":"Best answer built from best sub-answers;Define state and transition|64 322||",
+"Memoization vs tabulation":"Top-down with cache;Bottom-up with a table;Order of filling the table|70 746 198||",
+"Space optimization":"Keep only the previous row/values;Iterate backwards for 0/1 knapsack|198 62 1143||",
+"1D DP":"dp[i] from dp[i-1], dp[i-2];Take / skip choices;Circular array → two runs;String splitting with a dictionary|70 746 198 213 740 91 139 279|455A 189A|max-array-sum ctci-recursive-staircase|dp,1100-1500",
+"2D grid DP":"dp[r][c] from top and left;Obstacles;Triangle bottom-up;Two walkers → 3D state|62 63 64 120 931 221 174 741 1463||",
+"0/1 knapsack":"dp[i][w] take or skip;1D array iterated backwards;Subset-sum states;Counting subsets with a given sum|416 494 1049 474|||dp,1300-1800",
+"Unbounded knapsack":"Items reusable → forward iteration;Count combinations vs permutations (loop order);Min coins|322 518 377 279 983|189A|coin-change|",
+"DP on strings":"dp[i][j] over prefixes of two strings;LCS and its family;Edit distance;Palindromes with i..j;Wildcard and regex matching|1143 583 712 97 72 516 1312 1092 115 44 10||common-child abbr|",
+"LIS family":"O(n²) DP;O(n log n) with bisect (tails);Count LIS;Chains and envelopes (sort trick)|300 673 1048 368 354 1671|4D||",
+"Stock problems (state machine)":"States: hold / not hold (+ cooldown);At most k transactions;Fees and cooldowns|121 122 309 714 123 188||",
+"Partition / interval DP (MCM)":"dp[i][j] over ranges;Try every split k;Fill by increasing length|1039 312 1547 132 1000||",
+"DP on trees":"Return (take, skip) pairs;Post-order DFS;Camera / colouring states|337 968 124 2246|1092F||",
+"DP on squares / rectangles":"Square: 1 + min of three neighbours;Rectangles via histogram per row|221 1277 85||",
+"Game theory DP":"Score difference dp;Minimax with memo;Nim and Grundy numbers|292 877 486 1140 1406||",
+"Bitmask DP":"State = set of visited items as bits;dp[mask][last];Iterate submasks|526 698 847 943|||bitmasks,dp,1700-2100",
+"Digit DP":"Process digits left to right;Tight flag;Count numbers in [0, N] with a property|233 902 600 1012|||dp,1800-2300",
+"DP on DAGs":"Memo DFS over a DAG;Topological order DP|329 1857||",
+"Probability / expected value DP":"dp holds probabilities;Sum over transitions;Sliding window sums for speed|688 808 837|||probabilities,1700-2100",
+"Longest common subsequence":"dp[i][j] = dp[i-1][j-1] + 1 if equal;Else max of skipping one;Print the LCS by backtracking|1143 1035 583 1092||common-child|",
+"Edit distance (Levenshtein)":"Insert, delete, replace transitions;Base rows = lengths;Space-optimise to two rows|583 712 72||",
+"LIS in O(n log n)":"tails[] holds smallest tail per length;bisect_left to replace;Rebuild sequence with parents|300 354 1964||",
+"0/1 knapsack algorithm":"dp[w] = max(dp[w], dp[w - wt] + val) iterating w downwards;Bitset trick for subset sum|416 494 1049 474||",
+"Matrix chain multiplication":"dp[i][j] = min over k of dp[i][k] + dp[k+1][j] + cost;Gap method|1039 312 1547||",
+"Longest palindromic subsequence":"LPS = LCS(s, reverse(s));Interval dp[i][j];Min insertions = n - LPS|516 647 5 1312||",
+"Travelling salesman (bitmask)":"dp[mask][i] = min cost visiting mask ending at i;O(2ⁿ·n²)|847 943||",
+"Convex hull trick":"Lines y = mx + b;Query min at x;Monotonic deque version||||dp,geometry,2000-2500",
+"Divide & conquer DP":"Opt(i) monotone;Recursive compute with ranges||||dp,divide and conquer,2100-2600",
+"Knuth's optimization":"opt[i][j-1] ≤ opt[i][j] ≤ opt[i+1][j];Reduces O(n³) to O(n²)|1000|||dp,2200-2700",
+"SOS DP":"Sum over subsets of each mask;O(n·2ⁿ)||||bitmasks,dp,2000-2500",
+"Rerooting DP":"First DFS: subtree answers;Second DFS: push parent's contribution down|2246|1092F||dp,trees,1800-2300",
+
+"Implement Trie":"TrieNode with children dict and end flag;insert, search, startsWith;Count prefixes;Delete words|14 208 648 720 1268||contacts no-prefix-set|",
+"Word Search II (Trie)":"Trie of all words;DFS on board along trie edges;Prune finished branches|79 212||",
+"Add and Search Words":"Trie + DFS for '.' wildcard|211||",
+"Bitwise trie: maximum XOR":"Insert numbers bit by bit from MSB;Greedy choose opposite bit;Offline queries sorted by limit|421 1707||maximizing-xor|",
+"Distinct substrings via trie":"Insert every suffix;Count nodes = distinct substrings;O(n²)||||strings,1600-2000",
+"Naive pattern matching":"Slide the pattern over the text;O(n·m) worst case|28 459||",
+"KMP (LPS array)":"Longest proper prefix that is also suffix;Build LPS in O(m);Match without moving back in text|28 459 686 1392 214|126B||strings,1500-2000",
+"Rabin-Karp rolling hash":"Polynomial hash;Remove left char, add right char;Collisions and double hashing;Binary search + hash for longest duplicate|28 187 1316 1044||",
+"Z-algorithm":"Z[i] = longest prefix match starting at i;Pattern + '$' + text|28 2223|126B||",
+"Manacher's algorithm":"Transform with separators;Mirror around the centre;All palindromes in O(n)|5 647 214||",
+"Aho-Corasick":"Trie of patterns;Failure links (like KMP);Match many patterns in one pass|1032|||strings,2000-2500",
+"Suffix array + LCP":"Sort all suffixes (prefix doubling);Kasai's LCP;Distinct substrings, longest repeated substring|1044|||string suffix structures,1800-2400",
+"Suffix tree / automaton":"Compressed trie of suffixes;Suffix automaton states and links||||string suffix structures,2100-2600",
+"Boyer-Moore string search":"Bad-character rule;Good-suffix rule;Fast in practice for long patterns|28||",
+
+"Check / set / clear / toggle i-th bit":"Check: x >> i & 1;Set: x OR (1 << i);Clear: x & ~(1 << i);Toggle: x ^ (1 << i);bin() and bit_count()|191 461 231 1356||flipping-bits|bitmasks,1000-1400",
+"XOR tricks":"a ^ a = 0, a ^ 0 = a;Find the element that appears once;Missing number via XOR;Split by lowest set bit (III);Prefix XOR queries|136 268 389 137 260 1310||lonely-integer sansa-and-xor maximizing-xor sum-vs-xor|",
+"Brian Kernighan's set-bit count":"n &= n - 1 removes the lowest set bit;Loop count = popcount|191 461 338|579A||",
+"Power of two: n & (n-1)":"Exactly one bit set;Power of four adds a mask check;Lowest set bit n & -n|231 342||counter-game|",
+"Subsets via bitmask":"Loop mask from 0 to 2ⁿ - 1;Bit i set → include item i;Iterate submasks|78 2044 1239|550B 1097B||bitmasks,1200-1600",
+"Counting Bits, Reverse Bits, Gray Code":"dp[i] = dp[i >> 1] + (i & 1);Reverse 32 bits;Gray code i ^ (i >> 1)|190 338 89||",
+"Divide two integers without /":"Subtract shifted divisor;Handle signs and overflow;Add without + using XOR and carry|371 29||",
+"Bitsets":"Python big ints as bitsets;Subset sum with shifts|416|||bitmasks,1800-2200",
+
+"Segment tree":"Build in O(n);Point update, range query in O(log n);Array size 4n;Iterative bottom-up version|307 729 699 218|339D 380C||data structures,1500-1900",
+"Lazy propagation":"Range updates with pending tags;Push down before visiting children;Range add + range sum|732 715 699|||data structures,1800-2200",
+"Fenwick tree (BIT)":"i & -i lowest bit;Prefix sum and point update;Coordinate compression;Count inversions with a BIT|307 315 493 327 1649|||data structures,1500-1900",
+"Sparse table":"Precompute 2^k ranges;O(1) range min query;Idempotent operations only||||data structures,1600-2000",
+"Sqrt decomposition":"Split into √n blocks;Block summaries for queries;Simple alternative to segment tree||||data structures,1800-2200",
+"Mo's algorithm":"Sort queries by block and right end;Move two pointers;Offline range queries||||data structures,2000-2400",
+"Persistent segment tree":"New nodes on each update;Query old versions;Kth smallest in a range||||data structures,2200-2600",
+"Heavy-light and centroid decomposition":"Heavy child chains for path queries;Centroid tree for distance queries||||trees,data structures,2300-2800",
+"LRU cache design":"Hash map + doubly linked list;get and put in O(1);OrderedDict shortcut|146||",
+"LFU cache design":"Frequency → ordered keys map;Track min frequency;Tie-break by recency|146 460||",
+"SortedList (sortedcontainers)":"add, remove, bisect in O(log n);Available on LeetCode;Sliding window with ordered data|220 352 480 2034||",
+"Skip list":"Levels of linked lists;Random promotion;O(log n) expected|1206||",
+"Bloom filter":"k hash functions over a bit array;False positives, no false negatives;Size vs error rate||||",
+"Consistent hashing":"Hash ring;Virtual nodes;Minimal remapping when servers change||||",
+
+"Orientation / cross product":"Cross product sign: left / right / collinear;Collinearity checks;Avoid floats with integer math|1232 593 149|||geometry,1500-1900",
+"Convex hull":"Andrew's monotone chain;Graham scan;Jarvis march (gift wrapping);Handle collinear points|587|||geometry,1700-2200",
+"Sweep line":"Events sorted by x;Active set (heap or sorted list);Outline and union-area of rectangles|218 391 850||",
+"Point in polygon":"Ray casting;Winding number;Edge cases on boundaries||||geometry,1800-2200",
+"Reservoir sampling (streams)":"Uniform sample from a stream;Weighted variant|382 398||",
+"Randomized quicksort / quickselect":"Random pivot gives expected O(n log n) / O(n);Why adversarial inputs stop hurting|912 215||",
+"Random shuffles and weighted picks":"Fisher-Yates;Prefix sums + binary search for weights;Rejection sampling|384 528 470||",
+"Monte Carlo vs Las Vegas":"Monte Carlo: fixed time, may be wrong;Las Vegas: always right, random time;Rejection sampling as Las Vegas|470||",
+"Count-Min Sketch, HyperLogLog":"Approximate counts with hashing;Distinct counts with tiny memory;Used in big-data systems||||",
+"Double-mod rolling hash":"Two moduli to cut collisions;Precompute powers;Compare substrings in O(1)|1044 1316||",
+"LRU / LFU / FIFO page replacement":"Page faults;Least recently vs least frequently used;Implement as cache design|146 460||",
+"Token bucket and sliding-window rate limiters":"Refill tokens at a fixed rate;Sliding log with a deque;Fixed vs sliding window counters|933||",
+
+"Mixed, unlabeled problems":"Pick random Medium problems;Name the pattern before coding;Timer: 25 min Medium, 45 min Hard;Write down what clue revealed the pattern|1 3 15 56 200 207 322 1143||",
+"Company-tagged lists":"Last 6 months tags first;Do Mediums before Hards;Repeat problems you failed|146 200 56 973 295||",
+"LeetCode weekly / biweekly contests":"Join every week;Upsolve the problems you missed;Track rating; aim for 1800+|||",
+"Mock interviews":"Think out loud;Brute force first, then optimise;Ask for hints politely;Practise with a friend or a mock platform|||",
+"Clarify problem, constraints, edge cases":"Restate the problem;Ask about input size, duplicates, negatives, empty input;Write 2–3 examples by hand|||",
+"Brute force + complexity":"State the simplest correct idea;Give its time and space;Use it as a baseline to optimise|||",
+"Optimize with a pattern":"Map clues to patterns (see constraint guide);Remove repeated work with hashing, sorting or DP|||",
+"Code, dry run, test edges":"Clean variable names;Dry run on a small example;Test empty, single, duplicates, extremes|||",
+"State final time and space":"Count loops and recursion;Mention auxiliary space and recursion stack|||",
+"Mistakes notebook":"Problem, pattern, the wrong idea, the key insight;Review weekly|||",
+"Spaced revision: 1, 3, 7, 30 days":"Re-solve without looking;If you fail, reset the schedule|||",
+"n ≤ 12 → O(n!)":"Permutations and backtracking are fine|46 51 37||",
+"n ≤ 25 → O(2ⁿ)":"Subsets, bitmask DP, meet in the middle|78 698 1755||",
+"n ≤ 500 → O(n³)":"Floyd-Warshall, interval DP|1334 312 1039||",
+"n ≤ 5,000 → O(n²)":"2D DP, nested loops|1143 72 300||",
+"n ≤ 10⁶ → O(n log n)":"Sorting, heaps, binary search, segment trees|56 215 875 307||",
+"n ≤ 10⁸ → O(n)":"Two pointers, sliding window, hashing, prefix sums|3 11 560 128||",
+
+};
+
+/* ---------- prerequisite levels: a problem is shown only from this phase onward ---------- */
+const LVS={
+lc:`0:9 35 50 62 70 118 119 172 204 217 231 263 292 326 342 344 372 383 387 412 509 744 762 771 779 914 933 1046 1071 1137 1342 1351 1470 1480 1492 1512 1672 1922 1929 1979 2558
+1:1 3 5 11 14 705 706 15 16 18 26 28 31 36 41 42 48 49 53 54 56 57 59 73 75 76 88 121 122 125 128 136 149 151 152 167 169 187 189 202 205 209 219 229 238 242 268 283 287 289 303 304 347 349 384 391 398 424 435 438 442 443 448 451 452 459 498 523 525 556 560 567 605 643 645 646 647 686 692 724 732 867 881 904 905 918 930 974 977 986 992 997 1004 1074 1094 1109 1232 1248 1358 1423 1572 1636 1710 1749 2406
+2:4 33 34 69 74 81 153 154 162 164 179 215 240 278 315 327 374 378 410 493 528 658 668 704 852 875 912 973 1011 1095 1122 1283 1482 2187
+3:2 19 21 23 24 25 61 82 86 92 138 141 142 143 146 148 160 203 206 234 237 382 430 460 707 876 1823 2130
+4:20 32 71 84 85 150 155 224 225 227 232 239 316 394 402 456 496 503 622 641 678 682 735 739 844 862 901 907 1047 1209 1249 1438 1696 1793 2104
+5:17 22 37 39 40 43 46 47 51 52 60 77 78 79 89 90 93 131 216 241 282 301 415 473 526 698 805 980 1219 1239 1755 2035 2596
+6:94 98 99 100 101 102 103 104 105 106 107 108 110 112 113 114 116 124 129 144 145 173 199 222 226 230 235 236 257 297 429 437 449 450 530 538 543 559 572 589 590 637 652 653 662 687 700 701 889 958 987 1008 1382 1448 1483
+7:218 264 295 373 480 502 621 632 703 767 857 871 1353 1642 2034
+8:45 55 134 135 406 455 630 860 1005 1029
+9:127 130 133 200 207 210 310 332 399 417 433 463 542 547 684 685 695 721 733 743 752 753 773 778 785 787 797 802 827 841 886 947 952 990 994 1020 1042 1091 1162 1192 1203 1254 1306 1319 1334 1368 1462 1489 1514 1557 1559 1584 1631 1765 1926 1971 1976 2097 2115 2290 2392
+10:10 44 63 64 72 91 97 115 120 123 132 139 174 188 198 213 221 233 279 300 309 312 322 329 337 354 368 377 416 474 486 494 516 518 583 600 673 688 712 714 740 741 746 808 837 847 877 902 931 935 943 968 983 1000 1012 1035 1039 1048 1049 1092 1140 1143 1235 1277 1312 1406 1463 1547 1671 1857 1964 2246
+11:208 211 212 214 421 648 720 1032 1044 1268 1316 1392 1707 2223
+12:29 137 190 191 260 338 371 389 461 1310 1356 2044
+13:220 307 352 699 715 729 1206 1649
+14:470 587 593 850`,
+cf:`0:1A 4A 71A 158A 231A 26A 230B
+1:313B 466C 816B 295A 6C 279B
+2:706B 474B 1201C 760B 339A
+4:5C 343B
+5:550B 1097B
+7:1526C2
+8:158B 160A 545C
+9:580C 520B 277A 510C 20C 862B
+10:1092F 455A 189A 4D
+11:126B
+12:579A
+13:339D 380C`,
+hr:`0:arrays-ds 2d-array ctci-array-left-rotation sparse-arrays ctci-ransom-note two-strings climbing-the-leaderboard recursive-digit-sum ctci-fibonacci-numbers ctci-recursive-staircase jesse-and-cookies
+1:crush sherlock-and-array new-year-chaos minimum-swaps-2 sherlock-and-anagrams count-triplets-1 frequency-queries ctci-making-anagrams alternating-characters sherlock-and-valid-string special-palindrome-again angry-children pairs ctci-ice-cream-parlor the-maximum-subarray lonely-integer
+2:ctci-bubble-sort mark-and-toys ctci-merge-sort fraudulent-activity-notifications insertionsort1 quicksort1 countingsort1 maximum-subarray-sum minimum-time-required triple-sum
+3:reverse-a-linked-list ctci-linked-list-cycle find-the-merge-point-of-two-joined-linked-lists insert-a-node-into-a-sorted-doubly-linked-list reverse-a-doubly-linked-list merge-two-sorted-linked-lists delete-duplicate-value-nodes-from-a-sorted-linked-list
+4:balanced-brackets queue-using-two-stacks largest-rectangle min-max-riddle poisonous-plants simple-text-editor equal-stacks maximum-element
+5:the-power-sum crossword-puzzle password-cracker
+6:tree-height-of-a-binary-tree is-binary-search-tree binary-search-tree-lowest-common-ancestor binary-search-tree-insertion tree-level-order-traversal tree-top-view tree-preorder-traversal tree-inorder-traversal swap-nodes-algo
+7:qheap1 find-the-running-median minimum-average-waiting-time
+8:minimum-absolute-difference-in-an-array luck-balance greedy-florist candies tree-huffman-decoding
+9:castle-on-the-grid torque-and-development ctci-bfs-shortest-reach find-the-nearest-clone ctci-connected-cell-in-a-grid bfsshortreach dijkstrashortreach kruskalmstrsub primsmstsub journey-to-the-moon components-in-graph
+10:common-child max-array-sum abbr coin-change
+11:contacts no-prefix-set
+12:flipping-bits sansa-and-xor maximizing-xor counter-game sum-vs-xor`};
+const LVL={};
+for(const k in LVS){LVL[k]={};LVS[k].split("\n").forEach(r=>{const [lv,ids]=r.split(":");ids.trim().split(/\s+/).forEach(x=>LVL[k][x]=+lv)})}
+
+/* ---------- concept-only topics: explained, never given practice problems ---------- */
+const TH=new Set(["Big-O, Ω, Θ","Amortized analysis","Master Theorem","Comparison vs non-comparison sorts","Stability and in-place sorting","Timsort","Shell sort and introsort","Recursion tree and choice diagram","State space tree","Pruning","Exchange argument proof","Directed / undirected, weighted / unweighted","Adjacency list, matrix, edge list","DAGs and connected components","Grid as a graph, implicit graphs","Overlapping subproblems","Optimal substructure","Memoization vs tabulation","Space optimization","Indexed PQ, Fibonacci and binomial heaps","Bloom filter","Consistent hashing","Count-Min Sketch, HyperLogLog","Monte Carlo vs Las Vegas","LeetCode weekly / biweekly contests","Mock interviews"]);
+
+/* ---------- definitions ---------- */
+const E={
+"Big-O, Ω, Θ":"Asymptotic notation describes how running time or memory grows as the input size n grows. Big-O is an upper bound, Ω a lower bound and Θ a tight bound; interviews mostly ask for the Big-O of the worst case.",
+"Amortized analysis":"Averages the cost of operations over a whole sequence, so a rare expensive step (like a list resizing itself) doesn't make every step look expensive.",
+"Recursion basics":"A function that solves a problem by calling itself on a smaller input until it reaches a base case. It is the foundation for backtracking, trees, graphs and DP.",
+"Master Theorem":"A formula that gives the running time of divide-and-conquer recurrences of the form T(n) = aT(n/b) + f(n) without drawing the whole recursion tree.",
+"list, dict, set, tuple costs":"Python's built-in containers have very different costs for operations that look the same. Knowing them is what turns a slow O(n²) Python solution into O(n).",
+"collections: deque, defaultdict, Counter":"The collections module gives ready-made structures: deque (fast at both ends), defaultdict (a dict with automatic default values) and Counter (frequency counting).",
+"heapq":"Turns a normal Python list into a binary min-heap so you can always take the smallest item in O(log n). Used later for priority queues, Dijkstra and top-K problems.",
+"bisect":"Runs binary search on a list that is already sorted and returns the position where a value belongs, in O(log n).",
+"functools.lru_cache":"A decorator that remembers a function's result for each set of arguments. Adding it to a recursive function is the fastest way to avoid repeated work.",
+"sys.setrecursionlimit and fast input":"Python's default recursion limit (about 1000) and slow input() can fail big test cases. These tricks make Python fast enough on Codeforces and HackerRank.",
+"Euclid's GCD and LCM":"The greatest common divisor is the largest number that divides both a and b; Euclid's algorithm finds it by repeatedly replacing (a, b) with (b, a mod b). The LCM follows from it.",
+"Sieve of Eratosthenes":"Finds all primes up to n by crossing out the multiples of each prime, far faster than testing every number on its own.",
+"Fast (binary) exponentiation":"Computes a^b with only O(log b) multiplications by squaring the base and using the binary digits of the exponent.",
+"Modular arithmetic":"Arithmetic where numbers wrap around after reaching a modulus m. Problems ask for answers 'mod 10^9 + 7' to keep huge numbers small.",
+"Extended Euclid and modular inverse":"Extends Euclid's algorithm to also find x and y with ax + by = gcd(a, b). This gives the modular inverse, which lets you divide under a modulus.",
+"nCr with factorials + inverse, Pascal's triangle":"Counts the ways to choose r items from n. Precomputing factorials and their inverses gives any nCr mod p in O(1); Pascal's triangle gives small values by addition.",
+"Prime factorization (SPF sieve)":"Breaking a number into its prime factors. A smallest-prime-factor sieve lets you factorize many numbers very quickly.",
+"Segmented sieve, Euler's totient, CRT":"Advanced number theory: sieving a high range of numbers, Euler's totient φ(n) (how many numbers are coprime to n) and the Chinese Remainder Theorem for systems of congruences.",
+"Miller-Rabin and Pollard's Rho":"Fast randomized algorithms to test whether a very large number is prime and to find its factors.",
+"Arrays and 2D matrices":"An array stores items in consecutive positions that you reach by index in O(1); a matrix is an array of arrays. In Python both are lists.",
+"Strings":"A string is an immutable sequence of characters. Most string problems come down to counting characters, scanning with indices, or building a new string efficiently.",
+"HashMap and HashSet":"Hash-based structures store keys for O(1) average lookup, insert and delete. In Python these are dict and set: the single most useful tool in interviews.",
+"Hashing / frequency counting":"Use a dict or set to remember what you have already seen, turning a repeated O(n) search into an O(1) lookup.",
+"Prefix sum and difference array":"Precompute running totals so any range sum takes O(1). A difference array does the reverse: it applies many range updates in O(1) each.",
+"Two pointers":"Move two indices through the data (from both ends, or in the same direction) to avoid nested loops, usually turning O(n²) into O(n).",
+"Sliding window":"Keep a contiguous window [left, right] and slide it along, updating the answer step by step instead of recomputing every subarray.",
+"Intervals":"Problems about ranges [start, end]. Sorting by start or end and scanning once solves most of them.",
+"Matrix traversal":"Systematic ways to walk a 2D grid: row by row, in a spiral, diagonally, or with in-place changes such as rotation.",
+"Cyclic sort":"When the values are in the range 1..n, swap each value into its own index; any value left out of place reveals a missing or duplicate number.",
+"Index-as-hash marking":"Use the array itself as a hash table by marking positions (for example with a negative sign), so you need no extra memory.",
+"Kadane's algorithm":"Finds the contiguous subarray with the largest sum in one pass by deciding at each element whether to extend the current subarray or start fresh.",
+"Dutch National Flag":"Edsger Dijkstra's three-way partition: sorts an array holding three distinct values in a single pass with three pointers.",
+"Boyer-Moore majority vote":"Finds the element that appears more than n/2 times in O(n) time and O(1) space by letting different elements cancel each other out.",
+"Prefix sum + HashMap":"Store how many times each prefix sum has appeared; then counting subarrays with sum k becomes a dictionary lookup.",
+"Next permutation":"Rearranges numbers into the next arrangement in lexicographic (dictionary) order, in place and in O(n).",
+"Floyd's cycle on arrays":"When array values point to indices, the array behaves like a linked list; Floyd's tortoise and hare then finds its cycle (the duplicate) in O(1) space.",
+"Reservoir sampling":"Picks a uniformly random item (or k items) from a stream whose length you don't know in advance, using only O(k) memory.",
+"Fisher-Yates shuffle":"The standard algorithm for shuffling an array uniformly at random in O(n).",
+"Extended Moore voting (n/k)":"Generalises the majority vote to find every element that appears more than n/k times.",
+"Comparison vs non-comparison sorts":"Comparison sorts order items only by comparing pairs and can't beat O(n log n); non-comparison sorts use the key values directly and can run in O(n).",
+"Stability and in-place sorting":"A stable sort keeps equal items in their original order; an in-place sort uses O(1) extra memory. Both matter when you choose an algorithm.",
+"Bubble, selection, insertion sort":"Simple O(n²) sorts that teach the basic ideas of swapping, selecting the minimum and inserting into place.",
+"Merge sort":"A divide-and-conquer sort: split the array in halves, sort each half recursively, then merge them. Always O(n log n) and stable.",
+"Quick sort":"Pick a pivot, move smaller items to its left and larger ones to its right, then sort each side. Average O(n log n), in place, and the fastest in practice.",
+"Heap sort":"Builds a heap, then repeatedly removes the largest item to sort in O(n log n) with O(1) extra space.",
+"Counting, radix and bucket sort":"Non-comparison sorts that place items by their key value and run in linear time when keys are small integers.",
+"Timsort":"The hybrid of merge sort and insertion sort behind Python's sorted() and list.sort(); very fast on real data that is partly sorted.",
+"Shell sort and introsort":"Shell sort speeds up insertion sort with shrinking gaps; introsort mixes quick, heap and insertion sort to guarantee O(n log n).",
+"Binary search, lower/upper bound":"Binary search repeatedly halves a sorted range. lower_bound finds the first position ≥ x and upper_bound the first > x: the building blocks of every binary search.",
+"Ternary search":"Finds the maximum or minimum of a function that rises then falls (unimodal) by discarding a third of the range at each step.",
+"Exponential, interpolation and jump search":"Search variants for arrays of unknown size, uniformly spread data, or scanning in fixed-size blocks.",
+"Quickselect":"Uses quicksort's partition step to find the k-th smallest element in average O(n) without sorting everything.",
+"Median of medians":"A way to choose a pivot that makes selection worst-case O(n).",
+"Classic binary search":"The standard template for searching a sorted array in O(log n), including finding the first and last occurrence of a value.",
+"Binary search on rotated arrays":"In a rotated sorted array, one half is always sorted, so at each step you can tell which half might contain the target.",
+"Binary search on the answer":"When you can check 'is x enough?' and the answer only changes once, binary search over the possible answers instead of over an array.",
+"Binary search on a 2D matrix":"Treat a sorted matrix as one long sorted list, or walk it from a corner, to search in O(log(nm)) or O(n + m).",
+"Merge-sort counting":"While merging two sorted halves you can count pairs that cross between them, which counts things like inversions in O(n log n).",
+"Singly linked list":"A chain of nodes where each node stores a value and a pointer to the next node. Inserting or deleting is O(1) once you are at the right node.",
+"Doubly linked list":"Each node also points to the previous node, so you can remove any node you hold in O(1) and walk in both directions.",
+"Circular linked list":"The last node points back to the first, forming a loop. Useful for round-robin turns and elimination games.",
+"Fast & slow pointers":"Two pointers moving at different speeds find the middle of a list, detect cycles and locate where a cycle starts, all in O(1) space.",
+"In-place reversal":"Reverse the links by re-pointing each node's next pointer as you walk, without extra memory.",
+"Dummy node technique":"A fake node placed before the head so that inserting or deleting at the head needs no special case.",
+"Merge pattern":"Combine two sorted lists by repeatedly taking the smaller of the two front nodes.",
+"Floyd's cycle detection":"The tortoise moves 1 step and the hare 2 steps; they meet inside a cycle if one exists. Moving one back to the head then finds the cycle's start.",
+"Reverse a list (iterative + recursive)":"The most fundamental linked-list operation, done iteratively with three pointers or recursively.",
+"Reverse in k-groups":"Reverses every block of k nodes while keeping the blocks connected to each other.",
+"Merge sort on a linked list":"The best way to sort a linked list: split at the middle, sort both halves, then merge. O(n log n) with no random access needed.",
+"Brent's cycle detection":"An alternative cycle-detection algorithm that usually takes fewer steps than Floyd's.",
+"Intersection of two lists":"Finds the node where two linked lists join, using their lengths or a pointer-switching trick.",
+"Stack":"A last-in, first-out collection. In Python a list with append() and pop() is a stack.",
+"Queue and circular queue":"A first-in, first-out collection. A circular queue reuses a fixed-size array by wrapping its indices around.",
+"Deque":"A double-ended queue with O(1) insert and remove at both ends (collections.deque).",
+"Stack via queues, queue via stacks":"Classic exercises that build one structure out of the other and show amortized cost in action.",
+"Basic stack matching":"Use a stack to match pairs (such as brackets) or to undo the most recent item.",
+"Monotonic stack":"A stack kept in increasing or decreasing order; it finds the next greater or next smaller element for every item in O(n).",
+"Monotonic deque":"A deque kept in sorted order of values, so the max or min of a sliding window is always at the front.",
+"Expression parsing":"Evaluating arithmetic written as text using stacks, while respecting operator precedence and parentheses.",
+"Balanced parentheses":"Checking that every opening bracket has a matching closing bracket in the right order.",
+"Infix → postfix / prefix + evaluation":"Converts normal 'a + b * c' notation into postfix (Reverse Polish) form, which can be evaluated with a single stack.",
+"Shunting Yard":"Dijkstra's algorithm for parsing infix expressions with operator precedence, using an operator stack.",
+"Largest rectangle in histogram":"Uses a monotonic stack to find how far each bar can stretch left and right, giving the largest rectangle in O(n).",
+"Sliding window maximum":"A monotonic deque that reports the maximum of every window of size k in O(n) total.",
+"Stock span":"For each day, counts how many consecutive previous days had a price ≤ today's, using a monotonic stack.",
+"Celebrity problem":"Finds the one person everyone knows but who knows nobody, in O(n) by elimination.",
+"O(1) min stack":"A stack that also returns its current minimum in O(1) by storing the minimum alongside each value.",
+"Recursion tree and choice diagram":"A drawing of every recursive call and the choice made at each level. It shows both why a solution is correct and how expensive it is.",
+"State space tree":"The tree of all partial solutions that backtracking explores, from the empty start to complete answers.",
+"Pruning":"Cutting off branches that can't lead to a valid or better answer, which is what makes backtracking fast enough.",
+"Subsets (include / exclude)":"Generate all 2ⁿ subsets by deciding, for each item, whether to include it or not.",
+"Permutations":"Generate all n! orderings by choosing an unused item for each position in turn.",
+"Combinations / combination sum":"Generate selections where order doesn't matter, often under a target sum.",
+"Constraint satisfaction":"Fill positions one at a time while checking the rules, and backtrack as soon as a rule is broken.",
+"Partitioning":"Split a string or array into valid pieces by trying every possible cut position.",
+"Grid path search":"DFS through grid cells with backtracking to find paths or spell out words.",
+"N-Queens":"Place N queens on an N×N chessboard so that no two attack each other: the classic backtracking problem.",
+"Sudoku solver":"Fill a 9×9 grid so every row, column and 3×3 box contains 1–9, using backtracking with rule checks.",
+"Rat in a maze":"Find every path from the top-left to the bottom-right of a grid through open cells, using DFS with backtracking.",
+"Word search":"Decide whether a word can be traced through adjacent letters in a grid without reusing a cell.",
+"Generate parentheses":"Build every valid bracket string of length 2n by adding a bracket only when it keeps the string valid.",
+"Palindrome partitioning":"Split a string into pieces that are all palindromes, exploring every valid cut.",
+"Knight's tour (Warnsdorff)":"Move a knight so it visits every square exactly once; Warnsdorff's rule (go where the fewest onward moves exist) finds a tour quickly.",
+"M-coloring":"Colour the vertices of a graph with at most M colours so that neighbours always differ.",
+"Hamiltonian path / cycle":"A path that visits every vertex exactly once. It is NP-hard and solved with backtracking or bitmask DP.",
+"Tower of Hanoi":"Move n disks between three pegs without ever putting a larger disk on a smaller one: the purest recursion example.",
+"Branch and bound":"Backtracking that keeps a bound on the best possible result and prunes any branch that can't beat the best found so far.",
+"Meet in the middle":"Split the input in half, brute-force each half separately, then combine the results: turns 2ⁿ work into about 2^(n/2).",
+"Merge sort and quick sort (revisit)":"Revisit both sorts as divide-and-conquer examples: divide the problem, solve the parts, combine the results.",
+"Closest pair of points":"Finds the two nearest points among n points in O(n log n) with divide and conquer.",
+"Karatsuba multiplication":"Multiplies large numbers faster than the school method by using three half-size multiplications instead of four.",
+"Strassen matrix multiplication":"Multiplies matrices using 7 recursive multiplications instead of 8.",
+"FFT polynomial multiplication":"Multiplies polynomials or huge numbers in O(n log n) using the Fast Fourier Transform.",
+"Binary tree":"A hierarchy where each node has at most two children. Almost every tree problem is solved with recursion on the left and right subtrees.",
+"Binary search tree":"A binary tree where everything in the left subtree is smaller than the node and everything in the right is larger, giving O(h) search, insert and delete.",
+"N-ary tree":"A tree where each node can have any number of children.",
+"Complete / full / perfect trees":"Shape definitions for binary trees that matter for heaps and for counting nodes efficiently.",
+"DFS: pre / in / post order":"Preorder (node, left, right), inorder (left, node, right) and postorder (left, right, node): the three depth-first ways to visit a tree.",
+"BFS level order":"Visit the tree level by level using a queue; used for depth, views and widths.",
+"Bottom-up recursion":"Each call returns information about its subtree (height, sum, validity) and the parent combines its children's answers.",
+"Root-to-leaf paths":"Carry state from the root down to each leaf to check or collect paths.",
+"Tree construction":"Rebuild a tree from its traversal orders or from a sorted array.",
+"Views and vertical traversal":"Which nodes are visible from the top, bottom, left or right, found by tracking each node's column or level.",
+"BST property: inorder is sorted":"Because an inorder traversal of a BST is sorted, many BST problems turn into sorted-array problems.",
+"Iterative traversals with a stack":"Tree traversals with an explicit stack instead of recursion, which also avoids Python's recursion limit.",
+"Lowest common ancestor":"The deepest node that is an ancestor of both given nodes.",
+"Diameter of a tree":"The longest path between any two nodes, computed while you calculate subtree heights.",
+"Maximum path sum":"The largest sum along any path in the tree, combining the best left and right gains at each node.",
+"Build tree from inorder + pre/post":"Constructs the unique binary tree described by an inorder sequence plus a preorder or postorder sequence.",
+"Serialize & deserialize":"Turn a tree into a string and back again while keeping its exact shape.",
+"Validate, insert, delete in BST":"The three core BST operations. Deletion has three cases: a leaf, a node with one child, and a node with two children.",
+"Morris traversal":"Inorder traversal using O(1) extra space by temporarily linking each node's predecessor back to it.",
+"Flatten tree to linked list":"Rewires a binary tree into a linked list that follows preorder.",
+"BST iterator":"Returns the next smallest value on demand, using a stack of left paths.",
+"Binary lifting":"Precomputes each node's 2^k-th ancestors so lowest-common-ancestor and k-th-ancestor queries take O(log n).",
+"Euler tour flattening":"Records entry and exit times during DFS so every subtree becomes one contiguous range of an array.",
+"AVL, Red-Black, B / B+ trees (concepts)":"Self-balancing BSTs keep their height O(log n) using rotations; B and B+ trees power databases and file systems.",
+"Treap and splay tree":"Randomized and self-adjusting balanced BSTs used in advanced competitive problems.",
+"Min-heap and max-heap":"A complete binary tree where every parent is ≤ (min-heap) or ≥ (max-heap) its children, so the extreme value is always on top.",
+"Heap as an array, heapify":"A heap is stored in a plain array where the children of index i are 2i+1 and 2i+2; heapify builds it in O(n).",
+"Top K elements":"Keep a heap of size k to find the k largest or smallest items in O(n log k).",
+"K-way merge":"Merge k sorted sequences by always taking the smallest current front item from a heap.",
+"Two heaps":"Split the numbers into a lower max-heap and an upper min-heap so the median is always available instantly.",
+"Heap + greedy scheduling":"Sort by time and use a heap to always pick the best available job or resource next.",
+"Build heap in O(n)":"Sifting down from the last parent node to the root builds a heap in linear time, not O(n log n).",
+"Median from data stream":"Keeps the running median of numbers as they arrive, using two heaps.",
+"Merge K sorted lists":"The classic k-way merge with a heap of list heads, in O(N log k).",
+"Lazy deletion":"Instead of deleting from the middle of a heap, mark the item as deleted and discard it when it reaches the top.",
+"Indexed PQ, Fibonacci and binomial heaps":"Heaps that support decrease-key efficiently; important in theory for Dijkstra and Prim.",
+"Greedy choice property":"A greedy algorithm takes the locally best choice at each step and never goes back. It is correct only when local choices lead to the global optimum.",
+"Exchange argument proof":"A way to prove a greedy algorithm right: show that any optimal answer can be changed into the greedy one without getting worse.",
+"Activity selection / N meetings":"Choose the largest number of non-overlapping activities by always picking the one that finishes first.",
+"Fractional knapsack":"Fill a bag by value per unit of weight; items can be split, so the greedy choice is optimal.",
+"Jump Game I/II":"Decide whether you can reach the end of an array, or the fewest jumps needed, by tracking the farthest index you can reach.",
+"Gas station":"Find the station from which a circular trip is possible; if total gas ≥ total cost, a restart-on-failure greedy finds it.",
+"Job sequencing with deadlines":"Schedule jobs that each have a deadline and a profit so that total profit is as large as possible.",
+"Minimum platforms":"The fewest resources (platforms, rooms) needed so that no two overlapping intervals share one.",
+"Non-overlapping intervals":"Remove the fewest intervals so the rest don't overlap, by keeping those that end earliest.",
+"Huffman coding":"Builds optimal prefix-free codes for compression by repeatedly merging the two least frequent symbols.",
+"Candy (two-pass greedy)":"Two passes, left-to-right then right-to-left, satisfy 'higher rating gets more' with the smallest total.",
+"Coin change: when greedy fails":"Taking the largest coin first works only for some coin systems; learn why it can fail and when to use DP instead.",
+"Directed / undirected, weighted / unweighted":"Graphs model relationships between things. Edges can have a direction and a weight, and the type of graph decides which algorithm you use.",
+"Adjacency list, matrix, edge list":"The three ways to store a graph in code: an adjacency list (dict of lists), an adjacency matrix, or a plain list of edges.",
+"DAGs and connected components":"A connected component is a largest group of nodes reachable from each other; a DAG is a directed graph with no cycles.",
+"Grid as a graph, implicit graphs":"Many problems hide a graph: grid cells, words or lock states are the nodes, and valid moves are the edges.",
+"BFS":"Breadth-first search explores a graph level by level from a source using a queue, giving shortest paths in unweighted graphs.",
+"DFS (recursive + iterative)":"Depth-first search goes as deep as possible before backtracking; used for components, cycles and paths.",
+"Bidirectional BFS":"Runs BFS from the start and the goal at the same time and stops when they meet, exploring far fewer nodes.",
+"Iterative deepening DFS":"Repeats a depth-limited DFS with a growing limit, combining BFS's shortest-path guarantee with DFS's low memory.",
+"Undirected cycle: DFS parent / DSU":"An undirected graph has a cycle if DFS reaches an already-visited node that isn't the parent, or if union-find joins two nodes already in the same group.",
+"Directed cycle: 3-colour DFS":"A directed graph has a cycle if DFS reaches a node that is still on the current recursion path (coloured grey).",
+"Kahn's algorithm (BFS topo sort)":"Topological sort by repeatedly removing nodes with no incoming edges (in-degree zero).",
+"DFS topological sort":"Topological sort using DFS: record nodes as they finish, then reverse that order.",
+"BFS on unweighted graphs":"When every edge costs 1, the first time BFS reaches a node is its shortest distance.",
+"0-1 BFS":"Shortest paths when edge weights are only 0 or 1, using a deque instead of a heap, in O(V + E).",
+"Dijkstra's algorithm":"Shortest paths from one source when weights are non-negative, always expanding the closest unfinished node taken from a min-heap.",
+"Bellman-Ford":"Shortest paths that allow negative weights by relaxing every edge V-1 times; it also detects negative cycles.",
+"Floyd-Warshall":"Shortest paths between all pairs of nodes in O(V³) by trying every node as a middle stop.",
+"Shortest path in a DAG":"Relax edges in topological order to get shortest (or longest) paths in O(V + E).",
+"A* search":"Dijkstra guided by a heuristic estimate of the remaining distance; used in maps and games.",
+"SPFA":"A queue-based speed-up of Bellman-Ford that is fast on average.",
+"Johnson's algorithm":"All-pairs shortest paths on sparse graphs with negative edges: reweight the edges, then run Dijkstra from every node.",
+"Dial's algorithm":"Dijkstra using buckets instead of a heap, for small integer weights.",
+"Kruskal's algorithm":"Builds a minimum spanning tree by adding the cheapest edges that don't create a cycle (checked with union-find).",
+"Prim's algorithm":"Builds a minimum spanning tree from one node by always adding the cheapest edge leaving the tree.",
+"Borůvka's algorithm":"A minimum spanning tree algorithm where every component adds its cheapest outgoing edge in each round.",
+"Union by rank + path compression":"Disjoint Set Union (union-find) keeps elements in groups and answers 'which group?' and 'merge these groups' in almost O(1).",
+"Bipartite check":"A graph is bipartite if its nodes can be coloured with 2 colours so every edge joins different colours.",
+"Kosaraju's SCC":"Finds strongly connected components with two DFS passes: one on the graph, one on its reverse.",
+"Tarjan's SCC, bridges, articulation points":"Uses discovery times and low-link values in a single DFS to find strongly connected components, bridges and articulation points.",
+"Hierholzer's Eulerian path":"Builds an Eulerian path: a walk that uses every edge exactly once.",
+"Ford-Fulkerson / Edmonds-Karp":"Maximum flow by repeatedly pushing flow along augmenting paths (found with BFS in Edmonds-Karp).",
+"Dinic's algorithm":"A faster maximum-flow algorithm using level graphs and blocking flows.",
+"Hopcroft-Karp":"Maximum matching in a bipartite graph in O(E√V).",
+"Hungarian algorithm":"Solves the assignment problem: match n workers to n jobs at the lowest total cost.",
+"Grid BFS / DFS":"Run BFS or DFS on a 2D grid to count regions, fill areas or explore from the borders.",
+"Multi-source BFS":"Start BFS from all sources at once to get every cell's distance to its nearest source.",
+"Cycle detection":"Recognising whether a graph contains a cycle, which matters for dependencies and redundant connections.",
+"Topological ordering":"Ordering tasks so that every dependency comes before the task that needs it.",
+"Shortest path":"Choosing the right shortest-path algorithm based on the edge weights and what the question asks.",
+"Union-Find connectivity":"Using union-find to group connected items and answer connectivity questions quickly.",
+"Overlapping subproblems":"The same smaller problem is solved again and again during recursion: the first signal that DP will help.",
+"Optimal substructure":"The best answer can be built from the best answers to smaller subproblems: the second requirement for DP.",
+"Memoization vs tabulation":"Memoization (top-down) caches the results of recursive calls; tabulation (bottom-up) fills a table with loops.",
+"Space optimization":"Keep only the rows or values the next step needs, cutting memory from O(n²) to O(n) or O(1).",
+"1D DP":"The state depends on one index, dp[i], and each answer is built from a few earlier positions.",
+"2D grid DP":"The state is a grid cell (r, c), and each cell's answer comes from neighbouring cells already computed.",
+"0/1 knapsack":"Each item can be taken at most once under a capacity limit; the parent pattern of every subset-sum problem.",
+"Unbounded knapsack":"Items can be reused any number of times; the order of the loops decides whether you count combinations or permutations.",
+"DP on strings":"The state dp[i][j] compares prefixes of one or two strings; covers subsequences, edit distance and pattern matching.",
+"LIS family":"Problems built on the longest increasing subsequence, solvable in O(n²) or O(n log n).",
+"Stock problems (state machine)":"Buy-and-sell problems modelled as states (holding, not holding, cooling down) with transitions each day.",
+"Partition / interval DP (MCM)":"The state dp[i][j] covers a range, and you try every split point k inside it.",
+"DP on trees":"Each node returns DP values for its subtree (for example 'take' and 'skip') to its parent.",
+"DP on squares / rectangles":"Finds the largest squares or rectangles of 1s in a binary matrix.",
+"Game theory DP":"Two players both play perfectly; DP stores the best score difference or the win/lose state.",
+"Bitmask DP":"The state includes a bitmask of which items have been used; practical when n ≤ 20.",
+"Digit DP":"Counts numbers in a range that have some digit property by building them digit by digit.",
+"DP on DAGs":"Memoized DFS over a directed acyclic graph to find longest paths or count paths.",
+"Probability / expected value DP":"States hold probabilities or expected values instead of counts or costs.",
+"Longest common subsequence":"The longest sequence that appears in both strings in the same order, not necessarily side by side.",
+"Edit distance (Levenshtein)":"The fewest insertions, deletions and replacements that turn one string into another.",
+"LIS in O(n log n)":"Keeps the smallest possible tail for each subsequence length and uses binary search to update it.",
+"0/1 knapsack algorithm":"The core table or 1D-array algorithm behind every 0/1 knapsack variant.",
+"Matrix chain multiplication":"The cheapest order to multiply a chain of matrices: the template for all interval DP.",
+"Longest palindromic subsequence":"The longest subsequence of a string that reads the same forwards and backwards.",
+"Travelling salesman (bitmask)":"The shortest tour visiting every city once, solved in O(2ⁿ·n²) with bitmask DP (Held-Karp).",
+"Convex hull trick":"Speeds up DP transitions of the form min(m·x + b) by keeping lines in a hull.",
+"Divide & conquer DP":"Speeds up DP when the best split point only moves in one direction.",
+"Knuth's optimization":"Cuts certain interval DPs from O(n³) to O(n²) using monotone split points.",
+"SOS DP":"Sum over subsets: computes, for every mask, a sum over all of its submasks in O(n·2ⁿ).",
+"Rerooting DP":"Computes a tree DP answer for every possible root in O(n) with two DFS passes.",
+"Implement Trie":"A trie (prefix tree) stores strings character by character, so checking a word or prefix takes O(length of the word).",
+"Word Search II (Trie)":"Combine a trie with grid backtracking to find many words in a grid at once.",
+"Add and Search Words":"A trie that also supports '.' wildcards by branching with DFS.",
+"Bitwise trie: maximum XOR":"A trie over the bits of numbers, used to find the pair with the maximum XOR greedily.",
+"Distinct substrings via trie":"Insert every suffix of a string into a trie; the number of nodes equals the number of distinct substrings.",
+"Naive pattern matching":"Check the pattern at every position of the text: simple, O(n·m).",
+"KMP (LPS array)":"Uses the longest-prefix-suffix table to find a pattern in O(n + m) without ever stepping back in the text.",
+"Rabin-Karp rolling hash":"Compares rolling hashes of text windows instead of characters, giving average O(n + m) matching.",
+"Z-algorithm":"Z[i] is the length of the longest substring starting at i that matches the string's prefix; it finds patterns in O(n).",
+"Manacher's algorithm":"Finds all palindromic substrings of a string in O(n).",
+"Aho-Corasick":"Matches many patterns at once using a trie with failure links.",
+"Suffix array + LCP":"A sorted list of all suffixes; with the longest-common-prefix array it answers many substring questions.",
+"Suffix tree / automaton":"Compact structures that represent all substrings, used in advanced string problems.",
+"Boyer-Moore string search":"A practical string search that skips ahead using bad-character and good-suffix rules.",
+"Check / set / clear / toggle i-th bit":"The basic bit operations that read or change a single bit of an integer in O(1).",
+"XOR tricks":"XOR cancels equal values (a ^ a = 0), which finds unique or missing numbers in O(1) space.",
+"Brian Kernighan's set-bit count":"n & (n-1) removes the lowest set bit, so counting the 1-bits takes only as many steps as there are 1s.",
+"Power of two: n & (n-1)":"A power of two has exactly one bit set, so n & (n-1) == 0 checks it instantly.",
+"Subsets via bitmask":"Each integer from 0 to 2ⁿ-1 represents one subset through its bits.",
+"Counting Bits, Reverse Bits, Gray Code":"Classic bit exercises that combine DP with bit shifts.",
+"Divide two integers without /":"Implements division with shifts and subtraction, handling signs and overflow.",
+"Bitsets":"Uses big integers as arrays of bits to speed up subset-sum and set operations.",
+"Segment tree":"A tree built over ranges of an array that answers range queries (sum, min, max) and handles updates in O(log n).",
+"Lazy propagation":"Delays range updates in a segment tree so that they also take O(log n).",
+"Fenwick tree (BIT)":"A compact array structure for prefix sums with point updates in O(log n).",
+"Sparse table":"Precomputed power-of-two ranges that answer range min/max on a static array in O(1).",
+"Sqrt decomposition":"Splits the array into √n blocks to answer queries in O(√n).",
+"Mo's algorithm":"Reorders offline range queries so two pointers move only O(n√n) in total.",
+"Persistent segment tree":"Keeps every past version of a segment tree so you can query history.",
+"Heavy-light and centroid decomposition":"Ways of splitting a tree so that path and distance queries become fast.",
+"LRU cache design":"Evicts the least recently used key first; built with a hash map plus a doubly linked list for O(1) operations.",
+"LFU cache design":"Evicts the least frequently used key, breaking ties by recency.",
+"SortedList (sortedcontainers)":"A third-party sorted container (available on LeetCode) with O(log n) insert, delete and indexing.",
+"Skip list":"Layers of linked lists that give O(log n) expected search; used inside Redis.",
+"Bloom filter":"A bit array with k hash functions that answers 'maybe present' or 'definitely absent' using very little memory.",
+"Consistent hashing":"Spreads keys across servers so that adding or removing a server moves only a few keys.",
+"Orientation / cross product":"The sign of the cross product tells whether three points turn left, turn right or are in a line: the base of computational geometry.",
+"Convex hull":"The smallest convex polygon that encloses all the given points.",
+"Sweep line":"Process events sorted by coordinate while maintaining a set of currently active items.",
+"Point in polygon":"Decides whether a point lies inside a polygon, by ray casting or winding number.",
+"Reservoir sampling (streams)":"Picks uniform random samples from a stream of unknown length using little memory.",
+"Randomized quicksort / quickselect":"Random pivots make quicksort and quickselect fast on every input, on average.",
+"Random shuffles and weighted picks":"Uniform shuffling, and picking items according to given weights using prefix sums.",
+"Monte Carlo vs Las Vegas":"The two kinds of randomized algorithm: fixed time but possibly wrong, or always correct but with random running time.",
+"Count-Min Sketch, HyperLogLog":"Probabilistic streaming structures that estimate frequencies and distinct counts using tiny memory.",
+"Double-mod rolling hash":"Hashes strings with two different moduli so that collisions become practically impossible.",
+"LRU / LFU / FIFO page replacement":"Cache eviction policies used by operating systems and caching layers.",
+"Token bucket and sliding-window rate limiters":"Algorithms that limit how many requests a user may make in a time window.",
+"Mixed, unlabeled problems":"Solving problems without being told their topic, which is exactly how interviews work.",
+"Company-tagged lists":"LeetCode lists of problems recently asked by specific companies.",
+"LeetCode weekly / biweekly contests":"Timed weekly contests that build speed and calm under pressure.",
+"Mock interviews":"Practice interviews with a person or a platform to rehearse explaining your thinking.",
+"Clarify problem, constraints, edge cases":"Step 1 of every interview: make sure you are solving the right problem.",
+"Brute force + complexity":"Step 2: state a simple correct solution and its time and space cost.",
+"Optimize with a pattern":"Step 3: improve the brute force using the patterns you know.",
+"Code, dry run, test edges":"Step 4: write clean code and test it by hand on small examples.",
+"State final time and space":"Step 5: give the final time and space complexity of your solution.",
+"Mistakes notebook":"A log of what went wrong in each problem, so you don't make the same mistake twice.",
+"Spaced revision: 1, 3, 7, 30 days":"Re-solving problems at growing intervals so they stay in long-term memory."
+};
+["n ≤ 12 → O(n!)","n ≤ 25 → O(2ⁿ)","n ≤ 500 → O(n³)","n ≤ 5,000 → O(n²)","n ≤ 10⁶ → O(n log n)","n ≤ 10⁸ → O(n)"].forEach(k=>E[k]="The input size limit tells you the slowest complexity that will still pass (about 10⁸ simple steps per second), which points you to the right technique.");
+
+/* ---------- references: w = Wikipedia, c = CP-Algorithms, p = Python docs ---------- */
+const REF={
+"Big-O, Ω, Θ":"w:Big_O_notation","Amortized analysis":"w:Amortized_analysis","Recursion basics":"w:Recursion_(computer_science)","Master Theorem":"w:Master_theorem_(analysis_of_algorithms)",
+"list, dict, set, tuple costs":"u:https://wiki.python.org/moin/TimeComplexity","collections: deque, defaultdict, Counter":"p:collections.html","heapq":"p:heapq.html","bisect":"p:bisect.html","functools.lru_cache":"p:functools.html#functools.lru_cache","sys.setrecursionlimit and fast input":"p:sys.html#sys.setrecursionlimit",
+"Euclid's GCD and LCM":"c:algebra/euclid-algorithm.html","Sieve of Eratosthenes":"c:algebra/sieve-of-eratosthenes.html","Fast (binary) exponentiation":"c:algebra/binary-exp.html","Modular arithmetic":"w:Modular_arithmetic","Extended Euclid and modular inverse":"c:algebra/extended-euclid-algorithm.html","nCr with factorials + inverse, Pascal's triangle":"c:combinatorics/binomial-coefficients.html","Prime factorization (SPF sieve)":"c:algebra/factorization.html","Segmented sieve, Euler's totient, CRT":"c:algebra/phi-function.html","Miller-Rabin and Pollard's Rho":"c:algebra/primality_tests.html",
+"Arrays and 2D matrices":"w:Array_(data_structure)","Strings":"p:stdtypes.html#text-sequence-type-str","HashMap and HashSet":"w:Hash_table","Prefix sum and difference array":"w:Prefix_sum","Kadane's algorithm":"w:Maximum_subarray_problem","Dutch National Flag":"w:Dutch_national_flag_problem","Boyer-Moore majority vote":"w:Boyer–Moore_majority_vote_algorithm","Next permutation":"w:Permutation#Generation_in_lexicographic_order","Floyd's cycle on arrays":"w:Cycle_detection","Reservoir sampling":"w:Reservoir_sampling","Fisher-Yates shuffle":"w:Fisher–Yates_shuffle",
+"Comparison vs non-comparison sorts":"w:Comparison_sort","Stability and in-place sorting":"w:Sorting_algorithm#Stability","Bubble, selection, insertion sort":"w:Insertion_sort","Merge sort":"w:Merge_sort","Quick sort":"w:Quicksort","Heap sort":"w:Heapsort","Counting, radix and bucket sort":"w:Counting_sort","Timsort":"w:Timsort","Shell sort and introsort":"w:Introsort","Binary search, lower/upper bound":"w:Binary_search_algorithm","Classic binary search":"w:Binary_search_algorithm","Ternary search":"c:num_methods/ternary_search.html","Exponential, interpolation and jump search":"w:Exponential_search","Quickselect":"w:Quickselect","Median of medians":"w:Median_of_medians",
+"Singly linked list":"w:Linked_list","Doubly linked list":"w:Doubly_linked_list","Circular linked list":"w:Linked_list#Circular_linked_list","Floyd's cycle detection":"w:Cycle_detection","Brent's cycle detection":"w:Cycle_detection#Brent's_algorithm",
+"Stack":"w:Stack_(abstract_data_type)","Queue and circular queue":"w:Circular_buffer","Deque":"p:collections.html#collections.deque","Infix → postfix / prefix + evaluation":"w:Reverse_Polish_notation","Shunting Yard":"w:Shunting_yard_algorithm",
+"State space tree":"w:Backtracking","Recursion tree and choice diagram":"w:Backtracking","N-Queens":"w:Eight_queens_puzzle","Sudoku solver":"w:Sudoku_solving_algorithms","Knight's tour (Warnsdorff)":"w:Knight's_tour","M-coloring":"w:Graph_coloring","Hamiltonian path / cycle":"w:Hamiltonian_path","Tower of Hanoi":"w:Tower_of_Hanoi","Branch and bound":"w:Branch_and_bound","Merge sort and quick sort (revisit)":"w:Divide-and-conquer_algorithm","Closest pair of points":"w:Closest_pair_of_points_problem","Karatsuba multiplication":"w:Karatsuba_algorithm","Strassen matrix multiplication":"w:Strassen_algorithm","FFT polynomial multiplication":"c:algebra/fft.html",
+"Binary tree":"w:Binary_tree","Binary search tree":"w:Binary_search_tree","N-ary tree":"w:M-ary_tree","Complete / full / perfect trees":"w:Binary_tree#Types_of_binary_trees","DFS: pre / in / post order":"w:Tree_traversal","BFS level order":"w:Tree_traversal#Breadth-first_search","Iterative traversals with a stack":"w:Tree_traversal","Lowest common ancestor":"w:Lowest_common_ancestor","Morris traversal":"w:Threaded_binary_tree","Binary lifting":"c:graph/lca_binary_lifting.html","Euler tour flattening":"c:graph/lca.html","AVL, Red-Black, B / B+ trees (concepts)":"w:AVL_tree","Treap and splay tree":"c:data_structures/treap.html",
+"Min-heap and max-heap":"w:Binary_heap","Heap as an array, heapify":"w:Binary_heap#Heap_implementation","Build heap in O(n)":"w:Binary_heap#Building_a_heap","Indexed PQ, Fibonacci and binomial heaps":"w:Fibonacci_heap",
+"Greedy choice property":"w:Greedy_algorithm","Activity selection / N meetings":"w:Activity_selection_problem","Fractional knapsack":"w:Continuous_knapsack_problem","Huffman coding":"w:Huffman_coding","Non-overlapping intervals":"w:Interval_scheduling","Minimum platforms":"w:Interval_scheduling",
+"Directed / undirected, weighted / unweighted":"w:Graph_(discrete_mathematics)","Adjacency list, matrix, edge list":"w:Adjacency_list","DAGs and connected components":"w:Component_(graph_theory)","BFS":"c:graph/breadth-first-search.html","BFS on unweighted graphs":"c:graph/breadth-first-search.html","DFS (recursive + iterative)":"c:graph/depth-first-search.html","Bidirectional BFS":"w:Bidirectional_search","Iterative deepening DFS":"w:Iterative_deepening_depth-first_search","Kahn's algorithm (BFS topo sort)":"w:Topological_sorting#Kahn's_algorithm","DFS topological sort":"c:graph/topological-sort.html","Topological ordering":"c:graph/topological-sort.html","0-1 BFS":"c:graph/01_bfs.html","Dijkstra's algorithm":"c:graph/dijkstra.html","Bellman-Ford":"c:graph/bellman_ford.html","Floyd-Warshall":"c:graph/all-pair-shortest-path-floyd-warshall.html","A* search":"w:A*_search_algorithm","SPFA":"w:Shortest_path_faster_algorithm","Johnson's algorithm":"w:Johnson's_algorithm","Kruskal's algorithm":"c:graph/mst_kruskal.html","Prim's algorithm":"c:graph/mst_prim.html","Borůvka's algorithm":"w:Borůvka's_algorithm","Union by rank + path compression":"c:data_structures/disjoint_set_union.html","Union-Find connectivity":"c:data_structures/disjoint_set_union.html","Bipartite check":"c:graph/bipartite-check.html","Kosaraju's SCC":"c:graph/strongly-connected-components.html","Tarjan's SCC, bridges, articulation points":"c:graph/bridge-searching.html","Hierholzer's Eulerian path":"c:graph/euler_path.html","Ford-Fulkerson / Edmonds-Karp":"c:graph/edmonds_karp.html","Dinic's algorithm":"c:graph/dinic.html","Hopcroft-Karp":"w:Hopcroft–Karp_algorithm","Hungarian algorithm":"c:graph/hungarian-algorithm.html",
+"Overlapping subproblems":"w:Overlapping_subproblems","Optimal substructure":"w:Optimal_substructure","Memoization vs tabulation":"w:Memoization","Space optimization":"w:Dynamic_programming","0/1 knapsack":"w:Knapsack_problem","0/1 knapsack algorithm":"w:Knapsack_problem","Longest common subsequence":"w:Longest_common_subsequence","Edit distance (Levenshtein)":"w:Levenshtein_distance","LIS in O(n log n)":"c:sequences/longest_increasing_subsequence.html","LIS family":"c:sequences/longest_increasing_subsequence.html","Matrix chain multiplication":"w:Matrix_chain_multiplication","Travelling salesman (bitmask)":"w:Held–Karp_algorithm","Game theory DP":"w:Sprague–Grundy_theorem","Convex hull trick":"c:geometry/convex_hull_trick.html","Divide & conquer DP":"c:dynamic_programming/divide-and-conquer-dp.html","Knuth's optimization":"c:dynamic_programming/knuth-optimization.html",
+"Implement Trie":"w:Trie","KMP (LPS array)":"c:string/prefix-function.html","Rabin-Karp rolling hash":"c:string/rabin-karp.html","Z-algorithm":"c:string/z-function.html","Manacher's algorithm":"c:string/manacher.html","Aho-Corasick":"c:string/aho_corasick.html","Suffix array + LCP":"c:string/suffix-array.html","Suffix tree / automaton":"c:string/suffix-automaton.html","Boyer-Moore string search":"w:Boyer–Moore_string-search_algorithm","Double-mod rolling hash":"c:string/string-hashing.html",
+"Check / set / clear / toggle i-th bit":"w:Bitwise_operation","Counting Bits, Reverse Bits, Gray Code":"w:Gray_code",
+"Segment tree":"c:data_structures/segment_tree.html","Lazy propagation":"c:data_structures/segment_tree.html","Fenwick tree (BIT)":"c:data_structures/fenwick.html","Sparse table":"c:data_structures/sparse-table.html","Sqrt decomposition":"c:data_structures/sqrt_decomposition.html","Mo's algorithm":"c:data_structures/sqrt_decomposition.html","Persistent segment tree":"w:Persistent_data_structure","Heavy-light and centroid decomposition":"c:graph/hld.html","LRU cache design":"w:Cache_replacement_policies","LFU cache design":"w:Cache_replacement_policies","LRU / LFU / FIFO page replacement":"w:Cache_replacement_policies","SortedList (sortedcontainers)":"u:https://grantjenks.com/docs/sortedcontainers/","Skip list":"w:Skip_list","Bloom filter":"w:Bloom_filter","Consistent hashing":"w:Consistent_hashing",
+"Convex hull":"c:geometry/convex-hull.html","Sweep line":"w:Sweep_line_algorithm","Point in polygon":"w:Point_in_polygon","Reservoir sampling (streams)":"w:Reservoir_sampling","Random shuffles and weighted picks":"w:Fisher–Yates_shuffle","Monte Carlo vs Las Vegas":"w:Las_Vegas_algorithm","Count-Min Sketch, HyperLogLog":"w:Count–min_sketch","Token bucket and sliding-window rate limiters":"w:Token_bucket"
+};
+const REFLBL={w:"Wikipedia",c:"CP-Algorithms",p:"Python docs",u:"Reference"};
+const refUrl=r=>{const k=r[0],v=r.slice(2);return k==="w"?"https://en.wikipedia.org/wiki/"+encodeURI(v).replace(/'/g,"%27"):k==="c"?"https://cp-algorithms.com/"+v:k==="p"?"https://docs.python.org/3/library/"+v:v};
+const CH=["python tutorial","neetcode","take u forward","take u forward","take u forward","take u forward","take u forward","neetcode","take u forward","take u forward graph","take u forward dp","","take u forward","","",""];
+const CHN=["Python tutorials","NeetCode","Striver (take U forward)","Striver (take U forward)","Striver (take U forward)","Striver (take U forward)","Striver (take U forward)","NeetCode","Striver (take U forward)","Striver graph series","Striver DP series","","Striver (take U forward)","","",""];
+const ytUrl=s=>"https://www.youtube.com/results?search_query="+encodeURIComponent(s);
+const gUrl=s=>"https://www.google.com/search?q="+encodeURIComponent(s);
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LC={},CF={},HR={},LCT={};
+LCS.split(";").forEach(r=>{const [n,t,d]=r.split("|");LC[n]={t,d};LCT[t.toLowerCase()]=n});
+CFS.split(";").forEach(r=>{const [n,t,d]=r.split("|");CF[n]={t,d}});
+HRS.split(";").forEach(r=>{const [n,t,d]=r.split("|");HR[n]={t,d}});
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9 -]/g,"").trim().replace(/[\s-]+/g,"-");
+const lcUrl=n=>`https://leetcode.com/problems/${slug(LC[n].t)}/`;
+const cfUrl=id=>{const m=id.match(/^(\d+)(\w+)$/);return `https://codeforces.com/problemset/problem/${m[1]}/${m[2]}`};
+const hrUrl=s=>`https://www.hackerrank.com/challenges/${s}/problem`;
+const cfTag=t=>`https://codeforces.com/problemset?tags=${t.split(",").map(x=>encodeURIComponent(x.trim()).replace(/%20/g,"+")).join(",")}`;
+const PR={m:"Must know for MAANG",g:"Good to know",b:"Advanced / bonus"};
+const DN={E:"Easy",M:"Medium",H:"Hard"};
+
+const LEAF={};
+P.forEach((p,i)=>Object.entries(p.s).forEach(([k,arr])=>arr.forEach((x,j)=>{const [t,n]=x.split("|");LEAF[`p${i}-${k}-${j}`]={tag:t,name:n,pi:i,phase:p.t,pd:p.d,sec:k,lc:LCT[n.toLowerCase()]}})));
+const ALL=Object.keys(LEAF);
+let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem("dsa-map-done")||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem("dsa-map-done",JSON.stringify([...done]))}catch(e){}};
+const on={m:true,g:true,b:true};
+let open=new Set(["root"]),sel=null,q="";
+const map=document.getElementById("map"),st=document.getElementById("st");
+const hl=s=>{const e=esc(s);if(!q)return e;const i=s.toLowerCase().indexOf(q);return i<0?e:esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+q.length))+"</mark>"+esc(s.slice(i+q.length))};
+const vis=id=>{const L=LEAF[id];return on[L.tag]&&(!q||(L.name+" "+L.sec+" "+(D[L.name]||"")).toLowerCase().includes(q))};
+
+function render(){
+  const filt=!!q;let ph="";
+  P.forEach((p,i)=>{
+    let secs="",pt=0,pd=0;
+    Object.keys(p.s).forEach(k=>{
+      const ids=p.s[k].map((_,j)=>`p${i}-${k}-${j}`).filter(vis);
+      if(!ids.length)return;
+      const sid=`p${i}-${k}`,sd=ids.filter(x=>done.has(x)).length;pt+=ids.length;pd+=sd;
+      const leaves=ids.map(id=>{const L=LEAF[id];return `<div class="n leaf${done.has(id)?" done":""}${sel===id?" sel":""}"><button class="b" data-leaf="${id}"><span class="ck">${done.has(id)?"✓":""}</span><span class="dot ${L.tag}"></span>${L.lc?`<span class="pn">LC ${L.lc}</span>`:""}<span class="t">${hl(L.name)}</span></button></div>`}).join("");
+      secs+=`<div class="n sec${filt||open.has(sid)?"":" closed"}"><button class="b" data-id="${sid}" aria-expanded="${filt||open.has(sid)}">${esc(k)} <span class="c">${sd}/${ids.length}</span></button><div class="kids">${leaves}</div></div>`;
+    });
+    if(!secs)return;
+    const id=`p${i}`;
+    ph+=`<div class="n phase${filt||open.has(id)?"":" closed"}"><button class="b" data-id="${id}" aria-expanded="${filt||open.has(id)}" title="${esc(p.d)}"><span><span>${esc(p.t)}</span><small>${esc(p.w)} · ${pd}/${pt} learned</small></span></button><div class="kids">${secs}</div></div>`;
+  });
+  map.innerHTML=ph?`<div class="n root${open.has("root")||filt?"":" closed"}"><button class="b" data-id="root">DSA in Python <span class="c">${P.length} phases</span></button><div class="kids">${ph}</div></div>`:`<p class="empty">Nothing matches “${esc(q)}”. Try another word or turn a priority filter back on.</p>`;
+  const n=[...done].filter(x=>LEAF[x]).length;document.getElementById("pc").textContent=`${n} / ${ALL.length}`;document.getElementById("pb").style.width=(n/ALL.length*100)+"%";
+}
+
+/* ---------- sidebar ---------- */
+const side=document.getElementById("side"),sc=document.getElementById("sc");
+const row=(pf,id,t,u)=>`<a class="pr" href="${u}" target="_blank" rel="noopener"><span class="pf ${pf}">${pf==="lc"?"LC":pf==="cf"?"CF":"HR"}</span>${id?`<span class="id">${esc(id)}</span>`:""}<span class="nm">${esc(t)}</span><span class="ar">↗</span></a>`;
+function ladder(lc,cf,hr){
+  const items=[];
+  lc.forEach(n=>LC[n]&&items.push({d:LC[n].d,h:row("lc","#"+n,LC[n].t,lcUrl(n))}));
+  cf.forEach(n=>CF[n]&&items.push({d:CF[n].d,h:row("cf",n,CF[n].t,cfUrl(n))}));
+  hr.forEach(n=>HR[n]&&items.push({d:HR[n].d,h:row("hr","",HR[n].t,hrUrl(n))}));
+  return ["E","M","H"].map(d=>{const g=items.filter(x=>x.d===d);return g.length?`<div class="lvl ${d}"><h5><i></i>${DN[d]} · ${g.length}</h5>${g.map(x=>x.h).join("")}</div>`:""}).join("");
+}
+function show(id){
+  sel=id;const L=LEAF[id],ph=L.pi;
+  const raw=D[L.name];let learn=[],lc=[],cf=[],hr=[],tag="";
+  if(raw){const f=raw.split("|");learn=(f[0]||"").split(";").filter(Boolean);lc=(f[1]||"").split(" ").filter(Boolean);cf=(f[2]||"").split(" ").filter(Boolean);hr=(f[3]||"").split(" ").filter(Boolean);tag=(f[4]||"").includes("-")?f[4]:""}
+  const ok=(m,x)=>m[x]!==undefined&&m[x]<=ph;
+  lc=lc.filter(x=>ok(LVL.lc,x));cf=cf.filter(x=>ok(LVL.cf,x));hr=hr.filter(x=>ok(LVL.hr,x));
+  const theory=TH.has(L.name)||["Framework","Revision","Constraint guide"].includes(L.sec);
+  const ch=CH[ph]?" "+CH[ph]:"";
+  let body="";
+  if(L.lc&&!raw){
+    const p=LC[L.lc];
+    body=`<h4>The problem</h4>${row("lc","#"+L.lc,p.t,lcUrl(L.lc))}<p class="how">Difficulty: ${DN[p.d]}. Uses only what this phase and earlier phases teach.</p>
+    <h4>How to practise it</h4><ol class="learn"><li><span>Read it and work 2–3 examples by hand</span></li><li><span>Say the brute force and its complexity out loud</span></li><li><span>Pick the pattern from this phase that removes the repeated work</span></li><li><span>Code it in Python within 30–40 minutes</span></li><li><span>Only then watch a solution, and re-solve it after 3 and 7 days</span></li></ol>
+    <h4>After you try</h4><div class="refs"><a class="ref" href="${ytUrl("leetcode "+L.lc+" "+p.t+" python")}" target="_blank" rel="noopener"><span class="rk yt">YouTube</span>Watch a Python solution ↗</a></div>`;
+  }else{
+    const r=REF[L.name];
+    const read=r?`<a class="ref" href="${refUrl(r)}" target="_blank" rel="noopener"><span class="rk">${REFLBL[r[0]]}</span>Read the explanation ↗</a>`:"";
+    const gfg=`<a class="ref" href="${gUrl(L.name+(L.sec==="Python toolkit"?" python":" data structures algorithms")+" geeksforgeeks")}" target="_blank" rel="noopener"><span class="rk">Article</span>GeeksforGeeks tutorial (search) ↗</a>`;
+    const vid=`<a class="ref" href="${ytUrl(L.name+" explained"+ch)}" target="_blank" rel="noopener"><span class="rk yt">YouTube</span>${CHN[ph]?esc(CHN[ph])+" and other videos":"Video explanations"} ↗</a>`;
+    body=`<h4>What it is</h4><p class="def">${esc(E[L.name]||L.pd)}</p>`+
+      (learn.length?`<h4>Topics to learn</h4><ol class="learn">${learn.map(x=>`<li><span>${esc(x)}</span><a class="yt" href="${ytUrl(L.name+" "+x)}" target="_blank" rel="noopener" aria-label="Video on ${esc(x)}">▶</a></li>`).join("")}</ol>`:"")+
+      `<h4>Learn from</h4><div class="refs">${read}${gfg}${vid}</div>`;
+    if(theory) body+=`<p class="how tip">Concept topic: understand it, no coding problems here. You will use it inside the coding topics that follow.</p>`;
+    else if(lc.length||cf.length||hr.length) body+=`<h4>Practice · solvable with what you have covered so far</h4>${ladder(lc,cf,hr)}`+(tag&&ph>=1?`<a class="more" href="${cfTag(tag)}" target="_blank" rel="noopener"><span class="pf cf">CF</span>More on Codeforces: ${esc(tag.split(",").slice(0,-1).join(", "))} (rating ${esc(tag.split(",").pop())}) ↗</a>`:"");
+    else body+=`<p class="how tip">No beginner-safe problems yet: this one is practised in later phases, or it's a reading topic.</p>`;
+  }
+  sc.innerHTML=`<div class="path">${esc(L.phase)} › ${esc(L.sec)}</div><h2>${esc(L.name)}</h2><span class="pri"><span class="dot ${L.tag}"></span>${PR[L.tag]}</span>${body}<button class="btn go${done.has(id)?" un":""}" id="dd">${done.has(id)?"Mark as not learned":"Mark as learned"}</button>`;
+  document.getElementById("dd").onclick=()=>{done.has(id)?done.delete(id):done.add(id);save();show(id)};
+  document.body.classList.add("so");side.classList.add("on");side.setAttribute("aria-hidden","false");side.scrollTop=0;render();
+}
+function hide(){document.body.classList.remove("so");side.classList.remove("on");side.setAttribute("aria-hidden","true");sel=null;render()}
+
+let drag=null,moved=false;
+map.addEventListener("click",e=>{
+  if(moved)return;
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.leaf){show(b.dataset.leaf);return}
+  const id=b.dataset.id;if(q)return;
+  open.has(id)?open.delete(id):open.add(id);render();
+});
+document.getElementById("sx").onclick=hide;
+document.getElementById("ex").onclick=()=>{open=new Set(["root"]);P.forEach((p,i)=>{open.add(`p${i}`);Object.keys(p.s).forEach(k=>open.add(`p${i}-${k}`))});render()};
+document.getElementById("co").onclick=()=>{open=new Set();render()};
+document.getElementById("ph").onclick=()=>{open=new Set(["root"]);render()};
+document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{const t=c.dataset.t;on[t]=!on[t];c.setAttribute("aria-pressed",on[t]);render()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
+st.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.target.closest("button"))return;drag={x:e.clientX,y:e.clientY,l:st.scrollLeft,t:st.scrollTop};moved=false;st.classList.add("drag")});
+window.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;st.scrollLeft=drag.l-dx;st.scrollTop=drag.t-dy});
+window.addEventListener("pointerup",()=>{drag=null;st.classList.remove("drag");setTimeout(()=>moved=false,0)});
+render();
+}
+</script>
+</body>
+</html>
